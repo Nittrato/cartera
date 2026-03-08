@@ -11,7 +11,7 @@ export default function Contras() {
 			{/* Hero Section */}
 			<HeroBar
 				title="Contraseñas"
-				rightIcon={<Add color="white" className="icon" />}
+				rightIcon={<Add color="white" size={20}/>}
 				onRightPress={() => router.back()}
 			/>
 

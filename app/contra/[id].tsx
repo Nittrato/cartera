@@ -23,7 +23,7 @@ export default function ContraPage() {
 			{/* Hero Section */}
 			<HeroBar
 				title={name}
-				rightIcon={<TickCircle color="white" className="icon" />}
+				rightIcon={<TickCircle color="white" size={20}/>}
 				onRightPress={() => router.back()}
 			/>
 			
@@ -44,14 +44,14 @@ export default function ContraPage() {
 					>
 						<Image
 							source={contra.Icon}
-							style={{ width: 45, height: 45 }}
+							style={{ width: 40, height: 40 }}
 							resizeMode="contain"
 						/>
 					</TouchableOpacity>
 				</View>
 
-				<FadeSlideView distance={20}>
-					<View className="flex mx-6 mt-16 gap-6">
+				<FadeSlideView className="flex mx-5 mt-16 gap-6">
+					
 						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
 							<Texto className="text-primario text-h3 mx-2">
 								{contra.categoria}
@@ -87,7 +87,7 @@ export default function ContraPage() {
 								<Copy color="white" size={16} />
 							</View>
 						</View>
-					</View>
+					
 				</FadeSlideView>
 			</ScrollView>
 		</View>

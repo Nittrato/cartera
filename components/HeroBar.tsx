@@ -20,7 +20,7 @@ export default function HeroBar({
 	onLeftPress,
 	rightIcon,
 	onRightPress,
-	containerClassName = 'flex flex-row p-6 justify-between items-center z-50',
+	containerClassName = 'flex flex-row p-5 justify-between items-center z-50',
 }: HeroBarProps) {
 	return (
 		<View className={containerClassName}>
@@ -29,7 +29,7 @@ export default function HeroBar({
 				onPress={onLeftPress ? onLeftPress : () => router.back()}
 				activeOpacity={0.6}
 			>
-				{leftIcon ? leftIcon : <ArrowLeft2 color="white" className="icon" />}
+				{leftIcon ? leftIcon : <ArrowLeft2 color="white" size={20} />}
 			</TouchableOpacity>
 			
 			<Texto className="text-primario absolute left-0 right-0 text-center text-h3 justify-center">

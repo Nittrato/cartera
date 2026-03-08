@@ -9,7 +9,7 @@ export default function Tarjet() {
 		<View className="flex-1">
 			<HeroBar
 				title="Tarjetas"
-				rightIcon={<Add color="white" className="icon" />}
+				rightIcon={<Add color="white" size={20}/>}
 				onRightPress={() => router.back()}
 			/>
 

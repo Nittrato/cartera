@@ -9,7 +9,7 @@ export default function Docs() {
 		<View className="flex-1">
 			<HeroBar
 				title="Documentos"
-				rightIcon={<Add color="white" className="icon" />}
+				rightIcon={<Add color="white" size={20} />}
 				onRightPress={() => router.back()}
 			/>
 

@@ -33,7 +33,7 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
     }, [state.index, tabWidth]);
 
     return (
-        <View className="absolute bottom-6 w-full items-center px-6">
+        <View className="absolute bottom-6 w-full items-center px-5">
             <View
                 onLayout={onLayout}
                 className="flex-row native:bg-card web:bg-card/50 web:backdrop-blur-md border border-border h-boton2 rounded-rounded2 items-center px-1.5"

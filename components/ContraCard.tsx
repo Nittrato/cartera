@@ -3,7 +3,7 @@ import { View, ScrollView, TouchableOpacity, Image } from 'react-native';
 import Texto from './Texto';
 import { contras } from '../lib/data';
 import { useRouter } from 'expo-router';
-import { ScaleButton } from '../components/AnimatedElements';
+import { ScaleButton,FadeSlideView } from '../components/AnimatedElements';
 
 export default function ContraCard() {
 	const router = useRouter();
@@ -28,7 +28,7 @@ export default function ContraCard() {
 	};
 
 	return (
-		<View className="flex flex-col gap-6 px-6 pt-2">
+		<View className="flex flex-col gap-6 px-5 pt-2">
 			<ScrollView
 				className="flex flex-row w-full overflow-visible py-2"
 				showsHorizontalScrollIndicator={false}
@@ -48,7 +48,7 @@ export default function ContraCard() {
 										: 'bg-card border border-border'
 								}`}
 							>
-								<Texto className="text-primario text-h3 mx-2">
+								<Texto className="text-primario text-h4 mx-2">
 									{categoria}
 								</Texto>
 								<View
@@ -59,8 +59,8 @@ export default function ContraCard() {
 									<Texto
 										className={
 											isSelected
-												? 'text-color text-h4'
-												: 'text-primario text-h4'
+												? 'text-color text-base'
+												: 'text-primario text-base'
 										}
 									>
 										{getCategoryCount(categoria)}
@@ -71,6 +71,8 @@ export default function ContraCard() {
 					})}
 				</View>
 			</ScrollView>
+			<FadeSlideView className='gap-6'>
+
 			{filteredContras.map(contra => (
 				<ScaleButton
 					key={contra.id}
@@ -100,6 +102,7 @@ export default function ContraCard() {
 					</View>
 				</ScaleButton>
 			))}
+			</FadeSlideView>
 		</View>
 	);
 }
