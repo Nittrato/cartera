@@ -3,14 +3,14 @@ import Texto from '../../components/Texto';
 import { Add } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
 import HeroBar from '../../components/HeroBar';
-import TarjetCard from "../../components/TarjetCard"
+import TarjetCard from '../../components/TarjeteCard';
 
-export default function Tarjet() {
+export default function Tarjetas() {
 	return (
 		<View className="flex-1">
 			<HeroBar
 				title="Tarjetas"
-				rightIcon={<Add color="white" size={20}/>}
+				rightIcon={<Add color="white" size={20} />}
 				onRightPress={() => router.back()}
 			/>
 
@@ -19,9 +19,7 @@ export default function Tarjet() {
 				contentContainerStyle={{ paddingBottom: 100 }}
 				showsVerticalScrollIndicator={false}
 			>
-				<View className='mx-6 pt-2'>
-					<TarjetCard/>
-				</View>
+				<TarjetCard />
 			</ScrollView>
 		</View>
 	);

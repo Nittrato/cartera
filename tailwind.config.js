@@ -15,7 +15,7 @@ module.exports = {
 				card: '#201d28',
 				border: '#292630',
 				/* Colores de botones y textos */
-				color: '#7154FF',
+				color: '#5850F2',
 				primario: '#FFFFFF',
 				segundario: '#8f8e93',
 				/* Colores transparentes */

@@ -3,17 +3,21 @@ import Texto from './Texto';
 import { tarjetas } from '../lib/data';
 import { TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import { FadeSlideView, ScaleButton } from './AnimatedElements';
 
-export default function ContraCard() {
+export default function TarjetaCard() {
 	return (
-		<View className="flex-1 gap-4">
+		<FadeSlideView>
+			<View className="flex-1 gap-4 mx-5 pt-2">
 			{tarjetas.map(tarjeta => (
-				<View
-					style={{
-						backgroundColor: tarjeta.color,
-					}}
-					key={tarjeta.id}
-					className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden"
+				<ScaleButton key={tarjeta.id} onPress={() => router.push(`/tarjeta/${tarjeta.id}`)}>
+					<LinearGradient
+					colors={tarjeta.colors as unknown as readonly [string, string, ...string[]]}
+					start={{ x: 0, y: 0 }}
+					end={{ x: 1, y: 1 }}
+					
+					className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden relative"
 				>
 					{/* Fondo con patrón del número de la tarjeta */}
 					<View className="absolute inset-0 z-0 pointer-events-none">
@@ -61,8 +65,10 @@ export default function ContraCard() {
 							</Texto>
 						</View>
 					</View>
-				</View>
+				</LinearGradient>
+				</ScaleButton>
 			))}
 		</View>
+		</FadeSlideView>
 	);
 }

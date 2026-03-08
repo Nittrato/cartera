@@ -49,7 +49,8 @@ export default function ContraPage() {
 					</TouchableOpacity>
 				</View>
 
-				<FadeSlideView className="flex mx-5 mt-16 gap-6">
+				<FadeSlideView>
+					<View className="flex mx-5 mt-16 gap-6">
 					
 						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
 							<Texto className="text-primario text-h3 mx-2">
@@ -87,6 +88,7 @@ export default function ContraPage() {
 							</View>
 						</View>
 					
+				</View>
 				</FadeSlideView>
 			</ScrollView>
 		</View>

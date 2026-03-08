@@ -71,8 +71,9 @@ export default function ContraCard() {
 					})}
 				</View>
 			</ScrollView>
-			<FadeSlideView className="gap-6">
-				{filteredContras.map(contra => (
+			<FadeSlideView>
+				<View className="flex-1 gap-6">
+					{filteredContras.map(contra => (
 					<ScaleButton
 						key={contra.id}
 						onPress={() => router.push(`/contra/${contra.id}`)}
@@ -101,6 +102,7 @@ export default function ContraCard() {
 						</View>
 					</ScaleButton>
 				))}
+				</View>
 			</FadeSlideView>
 		</View>
 	);

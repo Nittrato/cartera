@@ -95,7 +95,7 @@ const NavBarIcon = ({ name, isFocused }: { name: string; isFocused: boolean }) =
     switch (name) {
         case 'index': return <Home size={size} color={color} variant={variant} />;
         case 'contras': return <Key size={size} color={color} variant={variant} />;
-        case 'tarjet': return <Card size={size} color={color} variant={variant} />;
+        case 'tarjetas': return <Card size={size} color={color} variant={variant} />;
         case 'docs': return <DocumentText1 size={size} color={color} variant={variant} />;
         default: return null;
     }
