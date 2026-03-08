@@ -14,7 +14,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		GoogleSans: require('../assets/fonts/GoogleSansFlex.ttf'),
-		Doto: require('../assets/fonts/Doto_Rounded-Black.ttf'),
+		Doto:require('../assets/fonts/Doto_Rounded-Black.ttf'),
 	});
 
 	useEffect(() => {

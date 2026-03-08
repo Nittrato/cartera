@@ -1,3 +1,4 @@
+// contra icons
 const googleIcon = require('../assets/icons/google.png');
 const facebookIcon = require('../assets/icons/facebook.png');
 const discordIcon = require('../assets/icons/discord.png');
@@ -10,6 +11,9 @@ const defenderIcon = require('../assets/icons/defender.png');
 const protonmailIcon = require('../assets/icons/protonmail.png');
 const wifiIcon = require('../assets/icons/wifi.png');
 const idcardIcon = require('../assets/icons/id-card.png');
+
+// tarjer icons
+const masterIcon = require('../assets/icons/mastercard.png');
 
 export const contras = [
 	{
@@ -120,6 +124,26 @@ export const contras = [
 		email: '20-45678901-2',
 		password: 'password123',
 	},
+];
+
+export const tarjetas = [
+	{
+		id: '1',
+		name: 'Mastercard',
+		Icon: masterIcon,
+		color: '#5865F2',
+		numero: '1243 3456 7885 3456',
+		fecha: '12/24',
+	},
+	{
+		id: '2',
+		name: 'Credito',
+		Icon: masterIcon,
+		color: '#229fff',
+		numero: '1243 3456 7885 3456',
+		fecha: '12/24',
+	},
+
 ];
 
 export const perfil = {

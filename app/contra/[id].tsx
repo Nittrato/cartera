@@ -16,13 +16,12 @@ export default function ContraPage() {
 
 	if (!contra) return null;
 
-	const { name } = contra;
 
 	return (
 		<View className="flex-1 bg-fondo">
 			{/* Hero Section */}
 			<HeroBar
-				title={name}
+				title={contra.name}
 				rightIcon={<TickCircle color="white" size={20}/>}
 				onRightPress={() => router.back()}
 			/>

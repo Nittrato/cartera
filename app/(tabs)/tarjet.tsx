@@ -3,6 +3,7 @@ import Texto from '../../components/Texto';
 import { Add } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
 import HeroBar from '../../components/HeroBar';
+import TarjetCard from "../../components/TarjetCard"
 
 export default function Tarjet() {
 	return (
@@ -18,8 +19,8 @@ export default function Tarjet() {
 				contentContainerStyle={{ paddingBottom: 100 }}
 				showsVerticalScrollIndicator={false}
 			>
-				<View className="flex items-center justify-center h-screen">
-					<Texto className="text-primario text-h2">Tarjetas</Texto>
+				<View className='mx-6 pt-2'>
+					<TarjetCard/>
 				</View>
 			</ScrollView>
 		</View>
