@@ -129,9 +129,9 @@ export const contras = [
 export const tarjetas = [
 	{
 		id: '1',
-		name: 'Mastercard',
+		name: 'Brubank',
 		Icon: masterIcon,
-		color: '#5865F2',
+		color: '#5065F2',
 		numero: '1243 3456 7885 3456',
 		fecha: '12/24',
 	},
@@ -139,8 +139,25 @@ export const tarjetas = [
 		id: '2',
 		name: 'Credito',
 		Icon: masterIcon,
-		color: '#229fff',
-		numero: '1243 3456 7885 3456',
+		color: '#1Ea760',
+		numero: '**** ***** **** 3456',
+		fecha: '12/24',
+	},
+	{
+		id: '3',
+		name: 'Naranja x',
+		Icon: masterIcon,
+		color: '#f16436',
+		numero: '1243 3456 7885 5633',
+		fecha: '12/24',
+	},
+
+	{
+		id: '4',
+		name: 'Mercado pago',
+		Icon: masterIcon,
+		color: '#227fff',
+		numero: '1243 3456 7885 5633',
 		fecha: '12/24',
 	},
 

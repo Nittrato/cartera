@@ -13,8 +13,25 @@ export default function ContraCard() {
 						backgroundColor: tarjeta.color,
 					}}
 					key={tarjeta.id}
-					className="bg-color rounded-[2.5rem] h-60 p-4 flex flex-col justify-between"
+					className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden"
 				>
+					{/* Fondo con patrón del número de la tarjeta */}
+					<View className="absolute inset-0 z-0 pointer-events-none">
+						<Text
+							className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1"
+							
+						>
+							{tarjeta.numero}
+						</Text>
+						<Text
+							className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1"
+							
+						>
+							{tarjeta.numero}
+						</Text>
+					</View>
+
+					{/* contenido */}
 					<View className="flex flex-row items-center justify-between">
 						<Image
 							source={tarjeta.Icon}
@@ -31,15 +48,15 @@ export default function ContraCard() {
 							</Text>
 						</View>
 					</View>
-					<View className="flex flex-row items-center justify-between  p-2">
+					<View className="flex flex-row items-end justify-between  p-2">
 						<Text className="text-primario text-[2rem] font-doto tracking-[-1px]">
 							{tarjeta.numero}
 						</Text>
 						<View className="flex flex-col items-end">
-							<Texto className="text-base text-border">
+							<Texto className="text-h4 text-primario/50">
 								Valido hasta:
 							</Texto>
-							<Texto className="text-h4 text-primario">
+							<Texto className="text-h3 text-primario">
 								{tarjeta.fecha}
 							</Texto>
 						</View>
