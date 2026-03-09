@@ -88,7 +88,7 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
 };
 
 const NavBarIcon = ({ name, isFocused }: { name: string; isFocused: boolean }) => {
-    const color = isFocused ? '#FFFFFF' : '#8f8e93';
+    const color = isFocused ? '#FFFFFF' : '#7E7E8F';
     const variant = isFocused ? 'Bold' : 'Outline';
     const size = 20;
 

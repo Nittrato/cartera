@@ -2,12 +2,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { View, TouchableOpacity, ScrollView, Image } from 'react-native';
 import Texto from '../../components/Texto';
 import {
-	ArrowLeft2,
 	TickCircle,
 	ArrowDown2,
 	Copy,
 } from 'iconsax-react-nativejs';
-import { FadeSlideView, ScaleButton } from '../../components/AnimatedElements';
+import { FadeSlideView} from '../../components/AnimatedElements';
 import { contras } from '../../lib/data';
 import HeroBar from '../../components/HeroBar';
 export default function ContraPage() {
@@ -34,8 +33,8 @@ export default function ContraPage() {
 						style={{
 							backgroundColor: `${contra.color}30`,
 							shadowColor: contra.color,
-							shadowOpacity: 0.4,
-							shadowRadius: 100,
+							shadowOpacity: 0.3,
+							shadowRadius: 70,
 
 							elevation: 50,
 						}}

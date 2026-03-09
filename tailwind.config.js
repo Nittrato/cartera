@@ -11,16 +11,16 @@ module.exports = {
 		extend: {
 			colors: {
 				/* Colores de fondo */
-				fondo: '#17141F',
-				card: '#201d28',
-				border: '#292630',
+				fondo: '#13121D',
+				card: '#1B1A25',
+				border: '#23222D',
 				/* Colores de botones y textos */
-				color: '#5850F2',
+				color: '#5953FF',
 				primario: '#FFFFFF',
-				segundario: '#8f8e93',
+				segundario: '#696873',
 				/* Colores transparentes */
-				trans: '#ffffff10',
-				trans2: '#ffffff30',
+				trans: '#69687320',
+				trans2: '#6F6C9440',
 			},
 			borderRadius: {
 				rounded: '2rem',

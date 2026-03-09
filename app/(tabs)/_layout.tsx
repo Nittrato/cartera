@@ -8,7 +8,7 @@ export default function TabsLayout() {
 			screenOptions={{
 				headerShown: false,
 				animation: 'shift',
-				sceneStyle: { backgroundColor: '#17141F' },
+				sceneStyle: { backgroundColor: '#13121D' },
 			}}
 		>
 			<Tabs.Screen

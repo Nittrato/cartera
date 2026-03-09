@@ -132,24 +132,33 @@ export const tarjetas = [
 		name: 'Brubank',
 		Icon: masterIcon,
 		colors: ['#5065F2', '#2f3cae'],
+		banco:"visa",
+		titular:"Carlos flores manuel",
 		numero: '1243 3456 7885 3456',
 		fecha: '12/24',
+		cvv:"123"
 	},
 	{
 		id: '2',
 		name: 'Credito',
 		Icon: masterIcon,
 		colors: ['#1Ea760', '#107a43'],
-		numero: '**** ***** **** 3456',
+		banco:"visa",
+		titular:"Carlos flores manuel",
+		numero: '**** **** **** 3456',
 		fecha: '12/24',
+		cvv:"123"
 	},
 	{
 		id: '3',
 		name: 'Naranja x',
 		Icon: masterIcon,
 		colors: ['#f16436', '#bd421b'],
+		banco:"visa",
+		titular:"Carlos flores manuel",
 		numero: '1243 3456 7885 5633',
 		fecha: '12/24',
+		cvv:"123"
 	},
 
 	{
@@ -157,8 +166,11 @@ export const tarjetas = [
 		name: 'Mercado pago',
 		Icon: masterIcon,
 		colors: ['#227fff', '#1254b3'],
+		banco:"visa",
+		titular:"Carlos flores manuel",
 		numero: '1243 3456 7885 5633',
 		fecha: '12/24',
+		cvv:"123"
 	},
 
 ];

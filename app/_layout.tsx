@@ -29,13 +29,13 @@ export default function RootLayout() {
 
 	return (
 		<SafeAreaProvider
-			style={{ flex: 1, backgroundColor: '#17141F', paddingTop: Constants.statusBarHeight }}
+			style={{ flex: 1, backgroundColor: '#13121D', paddingTop: Constants.statusBarHeight }}
 		>
 			<StatusBar style="light" />
 			<Stack
 				screenOptions={{
 					headerShown: false,
-					contentStyle: { backgroundColor: '#17141F' },
+					contentStyle: { backgroundColor: '#13121D' },
 					animation: 'fade_from_bottom'
 				}}
 			/>

@@ -9,7 +9,7 @@ import { FadeSlideView, ScaleButton } from './AnimatedElements';
 export default function TarjetaCard() {
 	return (
 		<FadeSlideView>
-			<View className="flex-1 gap-4 mx-5 pt-2">
+			<View className="flex-1 gap-4 mx-5 pt-4">
 			{tarjetas.map(tarjeta => (
 				<ScaleButton key={tarjeta.id} onPress={() => router.push(`/tarjeta/${tarjeta.id}`)}>
 					<LinearGradient
@@ -57,10 +57,10 @@ export default function TarjetaCard() {
 							{tarjeta.numero}
 						</Text>
 						<View className="flex flex-col items-end">
-							<Texto className="text-h4 text-primario/50">
+							<Texto className="text-base text-primario/50">
 								Valido hasta:
 							</Texto>
-							<Texto className="text-h3 text-primario">
+							<Texto className="text-h4 text-primario">
 								{tarjeta.fecha}
 							</Texto>
 						</View>
