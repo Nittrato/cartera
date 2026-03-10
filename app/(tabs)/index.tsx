@@ -9,8 +9,6 @@ export default function Home() {
 	// Obtener los últimos 5 elementos
 	const recentContras = contras.slice(-5);
 
-	
-
 	return (
 		<ScrollView
 			className="flex-1"
@@ -27,8 +25,20 @@ export default function Home() {
 				</Texto>
 			</View>
 
-			<View className='flex flex-col my-8 gap-6'>
-				<Texto className='text-segundario text-h3 mx-6'>Reciente</Texto>
+			{/* pin de tarjetas */}
+			<View className="flex flex-col my-8 gap-6"></View>
+			<ScrollView
+				className="flex flex-row w-full overflow-visible px-5"
+				showsHorizontalScrollIndicator={false}
+				contentContainerStyle={{ paddingRight: 30 }}
+				horizontal
+			>
+				{/* aca deberia ir la tarjeta "favorita" */}
+			</ScrollView>
+
+			{/* lista de contras */}
+			<View className="flex flex-col">
+				<Texto className="text-segundario text-h3 mx-6">Reciente</Texto>
 				<ContrasList filteredContras={recentContras} />
 			</View>
 		</ScrollView>

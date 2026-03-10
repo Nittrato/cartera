@@ -17,12 +17,11 @@ export default function CategoryFilter({
 }: CategoryFilterProps) {
 	return (
 		<ScrollView
-			className="flex flex-row w-full overflow-visible py-2 px-5"
+			className="flex-1"
 			showsHorizontalScrollIndicator={false}
-			contentContainerStyle={{ paddingRight: 30 }}
 			horizontal
 		>
-			<View className="flex flex-row gap-4">
+			<View className="flex flex-row gap-4 px-4">
 				{categories.map(categoria => {
 					const isSelected = selectedCategory === categoria;
 					return (

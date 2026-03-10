@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import HeroBar from '../../components/HeroBar';
 import { Add } from 'iconsax-react-nativejs';
@@ -38,7 +39,7 @@ export default function Contras() {
 			/>
 
 			<ScrollView
-				className="flex"
+				className="flex-1"
 				contentContainerStyle={{ paddingBottom: 100 }}
 				showsVerticalScrollIndicator={false}
 			>

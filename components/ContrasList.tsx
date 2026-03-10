@@ -22,7 +22,7 @@ export default function ContrasList({ filteredContras }: ContrasListProps) {
 
 	return (
 		<FadeSlideView>
-			<View className="flex-1 gap-6 mx-5">
+			<View className="flex-1 gap-6 m-5">
 				{filteredContras.map(contra => (
 					<ScaleButton
 						key={contra.id}
