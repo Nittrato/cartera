@@ -1,10 +1,15 @@
 import { View, ScrollView } from 'react-native';
 import Texto from '../../components/Texto';
-import ContraCard from '../../components/ContraCard';
-import { perfil } from '../../lib/data';
+import { perfil, contras } from '../../lib/data';
+import ContrasList from '../../components/ContrasList';
 
 export default function Home() {
 	const { nombre } = perfil;
+
+	// Obtener los últimos 5 elementos
+	const recentContras = contras.slice(-5);
+
+	
 
 	return (
 		<ScrollView
@@ -22,9 +27,9 @@ export default function Home() {
 				</Texto>
 			</View>
 
-			<View>
-				<Texto>Reciente</Texto>
-				<ContraCard/>
+			<View className='flex flex-col my-8 gap-6'>
+				<Texto className='text-segundario text-h3 mx-6'>Reciente</Texto>
+				<ContrasList filteredContras={recentContras} />
 			</View>
 		</ScrollView>
 	);
