@@ -7,6 +7,7 @@ import {
 	TickCircle,
 	Eye,
 	Refresh,
+	Star1,
 	Copy,
 	ArrowDown2,
 } from 'iconsax-react-nativejs';
@@ -28,11 +29,9 @@ export default function TarjetPage() {
 				onRightPress={() => router.back()}
 			/>
 
-			<ScrollView
+			<View
 				className="flex-1"
-				contentContainerStyle={{ paddingBottom: 100 }}
-				showsVerticalScrollIndicator={false}
-			>
+							>
 				{/* tajeta */}
 				<View className="flex mx-5 my-2 flex-col gap-5">
 					<LinearGradient
@@ -88,12 +87,71 @@ export default function TarjetPage() {
 							</View>
 						</View>
 					</LinearGradient>
+
+					<LinearGradient
+						colors={
+							tarjeta.colors as unknown as readonly [
+								string,
+								string,
+								...string[],
+							]
+						}
+						start={{ x: 0, y: 0 }}
+						end={{ x: 1, y: 1 }}
+						className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden relative"
+					>
+						{/* Fondo con patrón del número de la tarjeta */}
+						<View className="absolute inset-0 z-0 pointer-events-none">
+							<Text className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
+								{tarjeta.titular}
+							</Text>
+							<Text className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
+								{tarjeta.titular}
+							</Text>
+						</View>
+
+						{/* contenido */}
+						<View className="flex flex-row items-center justify-between">
+							<Image
+								source={tarjeta.Icon}
+								resizeMode="contain"
+								style={{
+									width: 38,
+									height: 38,
+									marginHorizontal: 6,
+								}}
+							/>
+							<View className="bg-fondo px-6 py-4 rounded-rounded">
+								<Text className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
+									{tarjeta.name}
+								</Text>
+							</View>
+						</View>
+						<View className="flex flex-row items-end justify-between  p-2">
+							<Text className="text-primario w-2/3 text-[2.2rem] font-doto tracking-[-1px]">
+								{tarjeta.titular}
+							</Text>
+							<View className="flex flex-col items-end">
+								<Texto className="text-base text-primario/50">
+									cvv:
+								</Texto>
+								<Texto className="text-h4 text-primario">
+									{tarjeta.cvv}
+								</Texto>
+							</View>
+						</View>
+					</LinearGradient>
+
+					{/* botones */}
 					<View className="bg-card rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
 						<View className="bg-color rounded-full h-boton w-boton justify-center items-center">
 							<Eye color="white" size={20} />
 						</View>
 						<View className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border">
 							<Refresh color="white" size={20} />
+						</View>
+						<View className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border">
+							<Star1 color="white" size={20} />
 						</View>
 					</View>
 				</View>
@@ -155,7 +213,7 @@ export default function TarjetPage() {
 						</View>
 					</View>
 				</FadeSlideView>
-			</ScrollView>
+			</View>
 		</View>
 	);
 }

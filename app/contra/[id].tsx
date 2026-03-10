@@ -25,7 +25,7 @@ export default function ContraPage() {
 				onRightPress={() => router.back()}
 			/>
 			
-			<ScrollView className="flex-1">
+			<View className="flex-1">
 				{/* icon */}
 				<View className="flex h-60 justify-center items-center">
 					<TouchableOpacity
@@ -89,7 +89,7 @@ export default function ContraPage() {
 					
 				</View>
 				</FadeSlideView>
-			</ScrollView>
+			</View>
 		</View>
 	);
 }

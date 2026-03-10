@@ -28,10 +28,11 @@ export default function ContraCard() {
 	};
 
 	return (
-		<View className="flex flex-col gap-6 px-5 pt-2">
+		<View className="flex flex-col gap-6">
 			<ScrollView
-				className="flex flex-row w-full overflow-visible py-2"
+				className="flex flex-row w-full overflow-visible py-2 px-5"
 				showsHorizontalScrollIndicator={false}
+				contentContainerStyle={{ paddingRight: 30 }}
 				horizontal
 			>
 				<View className="flex flex-row gap-4">
@@ -72,7 +73,7 @@ export default function ContraCard() {
 				</View>
 			</ScrollView>
 			<FadeSlideView>
-				<View className="flex-1 gap-6">
+				<View className="flex-1 gap-6 mx-5">
 					{filteredContras.map(contra => (
 					<ScaleButton
 						key={contra.id}

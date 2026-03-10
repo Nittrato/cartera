@@ -11,11 +11,11 @@ module.exports = {
 		extend: {
 			colors: {
 				/* Colores de fondo */
-				fondo: '#13121D',
+				fondo: '#15141F',
 				card: '#1B1A25',
 				border: '#23222D',
 				/* Colores de botones y textos */
-				color: '#5953FF',
+				color: '#5A65FF',
 				primario: '#FFFFFF',
 				segundario: '#696873',
 				/* Colores transparentes */

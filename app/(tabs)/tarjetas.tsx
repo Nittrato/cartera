@@ -3,7 +3,7 @@ import Texto from '../../components/Texto';
 import { Add } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
 import HeroBar from '../../components/HeroBar';
-import TarjetCard from '../../components/TarjeteCard';
+import TarjetaCard from '../../components/TarjetaCard';
 
 export default function Tarjetas() {
 	return (
@@ -19,7 +19,7 @@ export default function Tarjetas() {
 				contentContainerStyle={{ paddingBottom: 100 }}
 				showsVerticalScrollIndicator={false}
 			>
-				<TarjetCard />
+				<TarjetaCard />
 			</ScrollView>
 		</View>
 	);

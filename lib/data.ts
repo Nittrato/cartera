@@ -133,7 +133,7 @@ export const tarjetas = [
 		Icon: masterIcon,
 		colors: ['#5065F2', '#2f3cae'],
 		banco:"visa",
-		titular:"Carlos flores manuel",
+		titular:"CARLOS FLORES MANUEL HUARANGA",
 		numero: '1243 3456 7885 3456',
 		fecha: '12/24',
 		cvv:"123"
