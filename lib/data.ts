@@ -176,5 +176,5 @@ export const tarjetas = [
 ];
 
 export const perfil = {
-	nombre: 'Alejandro',
+	nombre: 'Carlos',
 };

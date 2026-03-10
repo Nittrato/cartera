@@ -1,7 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 
-import { View, ScrollView, Text, Image, TouchableOpacity, Animated, StyleSheet } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, ScrollView, TouchableOpacity, Animated, StyleSheet } from 'react-native';
 import HeroBar from '../../components/HeroBar';
 import {
 	TickCircle,
@@ -14,6 +13,7 @@ import {
 import Texto from '../../components/Texto';
 import { tarjetas } from '../../lib/data';
 import { FadeSlideView } from '../../components/AnimatedElements';
+import TarjetaCard from '../../components/TarjetaCard';
 import { useRef, useState } from 'react';
 
 export default function TarjetPage() {
@@ -62,137 +62,46 @@ export default function TarjetPage() {
 
 			<View className="flex">
 				{/* tarjeta */}
-				<View className="mx-5 relative">
-						{/* Front of card */}
-						<Animated.View
-							style={[
-								styles.cardContainer,
-								frontAnimatedStyle,
-								{ backfaceVisibility: 'hidden' },
-							]}
-						>
-							<LinearGradient
-								colors={
-									tarjeta.colors as unknown as readonly [
-										string,
-										string,
-										...string[],
-									]
-								}
-								start={{ x: 0, y: 0 }}
-								end={{ x: 1, y: 1 }}
-								className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden absolute w-full"
-							>
-								{/* Fondo con patrón del número de la tarjeta */}
-								<View className="absolute inset-0 z-0 pointer-events-none">
-									<Text className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
-										{tarjeta.numero}
-									</Text>
-									<Text className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
-										{tarjeta.numero}
-									</Text>
-								</View>
+				<View className="flex mx-5">
+					{/* Front of card */}
+					<Animated.View
+						style={[
+							styles.cardContainer,
+							frontAnimatedStyle,
+							{ backfaceVisibility: 'hidden', position: 'absolute' },
+						]}
+					>
+						<TarjetaCard
+							numero={tarjeta.numero}
+							Icon={tarjeta.Icon}
+							name={tarjeta.name}
+							fecha={tarjeta.fecha}
+							colors={tarjeta.colors as unknown as readonly [string, string, ...string[]]}
+							variant="front"
+						/>
+					</Animated.View>
 
-								{/* contenido */}
-								<View className="flex flex-row items-center justify-between">
-									<Image
-										source={tarjeta.Icon}
-										resizeMode="contain"
-										style={{
-											width: 38,
-											height: 38,
-											marginHorizontal: 6,
-										}}
-									/>
-									<View className="bg-fondo px-6 py-4 rounded-rounded">
-										<Text className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
-											{tarjeta.name}
-										</Text>
-									</View>
-								</View>
-								<View className="flex flex-row items-end justify-between  p-2">
-									<Text className="text-primario text-[2rem] font-doto tracking-[-1px]">
-										{tarjeta.numero}
-									</Text>
-									<View className="flex flex-col items-end">
-										<Texto className="text-base text-primario/50">
-											Valido hasta:
-										</Texto>
-										<Texto className="text-h4 text-primario">
-											{tarjeta.fecha}
-										</Texto>
-									</View>
-								</View>
-							</LinearGradient>
-						</Animated.View>
-
-						{/* Back of card */}
-						<Animated.View
-							style={[
-								styles.cardContainer,
-								backAnimatedStyle,
-								{ backfaceVisibility: 'hidden' },
-							]}
-						>
-							<LinearGradient
-								colors={
-									tarjeta.colors as unknown as readonly [
-										string,
-										string,
-										...string[],
-									]
-								}
-								start={{ x: 0, y: 0 }}
-								end={{ x: 1, y: 1 }}
-								className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden relative"
-							>
-								{/* Fondo con patrón del número de la tarjeta */}
-								<View className="absolute inset-0 z-0 pointer-events-none">
-									<Text className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
-										{tarjeta.titular}
-									</Text>
-									<Text className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
-										{tarjeta.titular}
-									</Text>
-								</View>
-
-								{/* contenido */}
-								<View className="flex flex-row items-center justify-between">
-									<Image
-										source={tarjeta.Icon}
-										resizeMode="contain"
-										style={{
-											width: 38,
-											height: 38,
-											marginHorizontal: 6,
-										}}
-									/>
-									<View className="bg-fondo px-6 py-4 rounded-rounded">
-										<Text className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
-											{tarjeta.name}
-										</Text>
-									</View>
-								</View>
-								<View className="flex flex-row items-end justify-between  p-2">
-									<Text className="text-primario w-2/3 text-[2.2rem] font-doto tracking-[-1px]">
-										{tarjeta.titular}
-									</Text>
-									<View className="flex flex-col items-end">
-										<Texto className="text-base text-primario/50">
-											cvv:
-										</Texto>
-										<Texto className="text-h4 text-primario">
-											{tarjeta.cvv}
-										</Texto>
-									</View>
-								</View>
-							</LinearGradient>
-						</Animated.View>
+					{/* Back of card */}
+					<Animated.View
+						style={[
+							styles.cardContainer,
+							backAnimatedStyle,
+							{ backfaceVisibility: 'hidden' },
+						]}
+					>
+						<TarjetaCard
+							titular={tarjeta.titular}
+							Icon={tarjeta.Icon}
+							name={tarjeta.name}
+							cvv={tarjeta.cvv}
+							colors={tarjeta.colors as unknown as readonly [string, string, ...string[]]}
+							variant="back"
+						/>
+					</Animated.View>
 				</View>
 
 				{/* botones */}
 				<View className="bg-card my-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
-					
 					<TouchableOpacity
 						className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
 						activeOpacity={0.6}
