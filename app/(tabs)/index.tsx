@@ -24,7 +24,7 @@ export default function Home() {
 			{/* presentacion */}
 			<View className="flex flex-col pt-16 mx-6">
 				<Texto className="text-segundario text-h3">
-					Bienvenido de nuevo 👏
+					Bienvenido de nuevo👏
 				</Texto>
 				<Texto className="text-primario text-h2">
 					Bienvenido {nombre}

@@ -10,7 +10,7 @@ interface FadeSlideViewProps extends ViewProps {
 
 export const FadeSlideView: React.FC<FadeSlideViewProps> = ({ 
   children, 
-  duration = 800, 
+  duration = 500, 
   delay = 0, 
   distance = 20,
   style,
