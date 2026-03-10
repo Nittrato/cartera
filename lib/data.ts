@@ -145,7 +145,7 @@ export const tarjetas = [
 		colors: ['#1Ea760', '#107a43'],
 		banco:"visa",
 		titular:"Carlos flores manuel",
-		numero: '**** **** **** 3456',
+		numero: '3359 8955 6567 3456',
 		fecha: '12/24',
 		cvv:"123"
 	},

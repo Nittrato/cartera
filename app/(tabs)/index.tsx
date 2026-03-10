@@ -1,5 +1,6 @@
 import { View, ScrollView } from 'react-native';
 import Texto from '../../components/Texto';
+import ContraCard from '../../components/ContraCard';
 import { perfil } from '../../lib/data';
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
 			contentContainerStyle={{ paddingBottom: 100 }}
 			showsVerticalScrollIndicator={false}
 		>
+			{/* presentacion */}
 			<View className="flex flex-col pt-16 mx-6">
 				<Texto className="text-segundario text-h3">
 					Bienvenido de nuevo 👏
@@ -18,6 +20,11 @@ export default function Home() {
 				<Texto className="text-primario text-h2">
 					Bienvenido {nombre}
 				</Texto>
+			</View>
+
+			<View>
+				<Texto>Reciente</Texto>
+				<ContraCard/>
 			</View>
 		</ScrollView>
 	);
