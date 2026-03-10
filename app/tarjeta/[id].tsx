@@ -4,7 +4,6 @@ import { View, ScrollView, TouchableOpacity, Animated, StyleSheet } from 'react-
 import HeroBar from '../../components/HeroBar';
 import {
 	TickCircle,
-	Eye,
 	Refresh,
 	Star1,
 	Copy,
@@ -20,6 +19,7 @@ export default function TarjetPage() {
 	const { id } = useLocalSearchParams<{ id: string }>();
 	const tarjeta = tarjetas.find(tarjeta => tarjeta.id === id);
 	const [isFlipped, setIsFlipped] = useState(false);
+	const [isFavorite, setIsFavorite] = useState(tarjeta?.favorito || false);
 	const flipAnimation = useRef(new Animated.Value(0)).current;
 
 	const handleFlip = () => {
@@ -30,6 +30,14 @@ export default function TarjetPage() {
 			tension: 10,
 		}).start();
 		setIsFlipped(!isFlipped);
+	};
+
+	const handleFavorite = () => {
+		const newFavorite = !isFavorite;
+		setIsFavorite(newFavorite);
+		if (tarjeta) {
+			tarjeta.favorito = newFavorite;
+		}
 	};
 
 	const frontInterpolate = flipAnimation.interpolate({
@@ -102,6 +110,7 @@ export default function TarjetPage() {
 
 				{/* botones */}
 				<View className="bg-card my-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
+					{/* flip */}
 					<TouchableOpacity
 						className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
 						activeOpacity={0.6}
@@ -109,11 +118,14 @@ export default function TarjetPage() {
 					>
 						<Refresh color="white" size={20} />
 					</TouchableOpacity>
+
+					{/* favorito */}
 					<TouchableOpacity
-						className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+						className={`rounded-full h-boton w-boton items-center justify-center border border-border ${isFavorite ? 'bg-color' : 'bg-trans'}`}
 						activeOpacity={0.6}
+						onPress={handleFavorite}
 					>
-						<Star1 color="white" size={20} />
+						<Star1 color={'white'} size={20} />
 					</TouchableOpacity>
 				</View>
 
@@ -132,7 +144,7 @@ export default function TarjetPage() {
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<Texto className="text-primario text-h3 mx-2">
 								{tarjeta.name}
-							</Texto>
+						</Texto>
 							<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
 								<Copy color="white" size={16} />
 							</View>

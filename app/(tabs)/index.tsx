@@ -1,13 +1,19 @@
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, useWindowDimensions } from 'react-native';
 import Texto from '../../components/Texto';
-import { perfil, contras } from '../../lib/data';
+import { perfil, contras, tarjetas } from '../../lib/data';
 import ContrasList from '../../components/ContrasList';
+import TarjetaCard from '../../components/TarjetaCard';
+import { router } from 'expo-router';
+import { ScaleButton, FadeSlideView } from '../../components/AnimatedElements';
 
 export default function Home() {
 	const { nombre } = perfil;
 
 	// Obtener los últimos 5 elementos
 	const recentContras = contras.slice(-5);
+
+	// Filtrar tarjetas favoritas
+	const favoriteCards = tarjetas.filter(tarjeta => tarjeta.favorito);
 
 	return (
 		<ScrollView
@@ -25,15 +31,42 @@ export default function Home() {
 				</Texto>
 			</View>
 
-			{/* pin de tarjetas */}
-			<View className="flex flex-col my-8 gap-6"></View>
+			{/* pin de tarjetas favoritas */}
+
 			<ScrollView
-				className="flex flex-row w-full overflow-visible px-5"
+				className="flex-1"
 				showsHorizontalScrollIndicator={false}
-				contentContainerStyle={{ paddingRight: 30 }}
 				horizontal
 			>
-				{/* aca deberia ir la tarjeta "favorita" */}
+				<FadeSlideView>
+					<View className="flex-1 flex-row py-6">
+						{favoriteCards.map(tarjeta => (
+							<ScaleButton
+								key={tarjeta.id}
+								onPress={() =>
+									router.push(`/tarjeta/${tarjeta.id}`)
+								}
+								className='w-screen px-5'
+								
+							>
+								<TarjetaCard
+									numero={tarjeta.numero}
+									Icon={tarjeta.Icon}
+									name={tarjeta.name}
+									fecha={tarjeta.fecha}
+									colors={
+										tarjeta.colors as unknown as readonly [
+											string,
+											string,
+											...string[],
+										]
+									}
+									variant="front"
+								/>
+							</ScaleButton>
+						))}
+					</View>
+				</FadeSlideView>
 			</ScrollView>
 
 			{/* lista de contras */}

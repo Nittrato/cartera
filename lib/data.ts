@@ -136,7 +136,8 @@ export const tarjetas = [
 		titular:"CARLOS FLORES MANUEL HUARANGA",
 		numero: '1243 3456 7885 3456',
 		fecha: '12/24',
-		cvv:"123"
+		cvv:"123",
+		favorito: false,
 	},
 	{
 		id: '2',
@@ -147,7 +148,8 @@ export const tarjetas = [
 		titular:"Carlos flores manuel",
 		numero: '3359 8955 6567 3456',
 		fecha: '12/24',
-		cvv:"123"
+		cvv:"123",
+		favorito: false,
 	},
 	{
 		id: '3',
@@ -158,7 +160,8 @@ export const tarjetas = [
 		titular:"Carlos flores manuel",
 		numero: '1243 3456 7885 5633',
 		fecha: '12/24',
-		cvv:"123"
+		cvv:"123",
+		favorito: false,
 	},
 
 	{
@@ -170,7 +173,8 @@ export const tarjetas = [
 		titular:"Carlos flores manuel",
 		numero: '1243 3456 7885 5633',
 		fecha: '12/24',
-		cvv:"123"
+		cvv:"123",
+		favorito: false,
 	},
 
 ];

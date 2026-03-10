@@ -36,7 +36,7 @@ export default function TarjetaCard({
 			colors={colors}
 			start={{ x: 0, y: 0 }}
 			end={{ x: 1, y: 1 }}
-			className="rounded-[2.5rem] h-60 p-4 flex flex-col justify-between overflow-hidden"
+			className="rounded-[2.5rem] h-64 p-4 flex flex-col justify-between overflow-hidden"
 			style={style}
 		>
 			{/* Fondo con patrón del número de la tarjeta */}
