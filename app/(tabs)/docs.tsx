@@ -1,8 +1,10 @@
 import { View, ScrollView } from 'react-native';
 import HeroBar from '../../components/HeroBar';
-import { Add } from 'iconsax-react-nativejs';
+import { Add, Note1 } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
 import Texto from '../../components/Texto';
+import { documentos } from '../../lib/data';
+import { ScaleButton } from '../../components/AnimatedElements';
 
 export default function Docs() {
 	return (
@@ -18,9 +20,51 @@ export default function Docs() {
 				contentContainerStyle={{ paddingBottom: 100 }}
 				showsVerticalScrollIndicator={false}
 			>
-				<View className="flex items-center justify-center h-screen">
-					<Texto className="text-primario text-h2">Documentos</Texto>
+				<Texto className='text-segundario text-h3 m-5'>
+						Personales
+					</Texto>
+				<View className='flex px-5 flex-row flex-wrap gap-5 justify-self-auto'>
+
+					{/* Personales */}
+					{documentos.filter(doc => doc.categoria === 'Personal').map(documento => (
+						<ScaleButton key={documento.id}>
+
+							<View className='flex flex-col justify-between bg-card p-5 w-52 h-36 border border-border rounded-rounded2'>
+								<Texto className='text-primario text-h3'>{documento.name}</Texto>
+								<View className='flex flex-row justify-between items-center'>
+									<Texto className='text-primario text-h1'>1</Texto>
+									<View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+										<Note1 color='white' variant='Bold' size={20} />
+									</View>
+								</View>
+							</View>
+						</ScaleButton>
+					))}
 				</View>
+
+				
+				<Texto className='text-segundario text-h3 m-5'>
+						Trabajo
+					</Texto>
+				<View className='flex px-5 flex-row flex-wrap gap-5 justify-self-auto'>
+					
+					{/* Trabajo */}
+					{documentos.filter(doc => doc.categoria === 'Trabajo').map(documento => (
+						<ScaleButton key={documento.id}>
+
+							<View className='flex flex-col justify-between bg-card p-5 w-52 h-36 border border-border rounded-rounded2'>
+								<Texto className='text-primario text-h3'>{documento.name}</Texto>
+								<View className='flex flex-row justify-between items-center'>
+									<Texto className='text-primario text-h1'>1</Texto>
+									<View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+										<Note1 color='white' variant='Bold' size={20} />
+									</View>
+								</View>
+							</View>
+						</ScaleButton>
+					))}
+				</View>
+
 			</ScrollView>
 		</View>
 	);

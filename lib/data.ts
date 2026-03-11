@@ -14,6 +14,13 @@ const idcardIcon = require('../assets/icons/id-card.png');
 
 // tarjer icons
 const masterIcon = require('../assets/icons/mastercard.png');
+const visaIcon = require('../assets/icons/visa.png');
+
+
+export const perfil = {
+	nombre: 'Carlos',
+	dni:"95056649",
+};
 
 export const contras = [
 	{
@@ -130,7 +137,7 @@ export const tarjetas = [
 	{
 		id: '1',
 		name: 'Brubank',
-		Icon: masterIcon,
+		Icon: visaIcon,
 		colors: ['#5065F2', '#2f3cae'],
 		banco:"visa",
 		titular:"CARLOS FLORES MANUEL HUARANGA",
@@ -176,9 +183,43 @@ export const tarjetas = [
 		cvv:"123",
 		favorito: false,
 	},
+	{
+		id: '5',
+		name: 'Trabajo',
+		Icon: visaIcon,
+		colors: ['#444444', '#202020'],
+		banco:"visa",
+		titular:"Carlos flores manuel",
+		numero: '1243 3456 7885 5633',
+		fecha: '12/24',
+		cvv:"123",
+		favorito: false,
+	},
+
 
 ];
 
-export const perfil = {
-	nombre: 'Carlos',
-};
+export const documentos = [
+	{
+		id: '1',
+		name: 'DNIsss',
+		categoria:"Personal",
+		importante:false,
+		archivos:"dni.pdf"
+	},
+	{
+		id: '2',
+		name: 'pasaporte',
+		categoria:"Personal",
+		importante:false,
+		archivos:"pasaporte.pdf, elpase.pdf"
+	},
+	{
+		id: '3',
+		name: 'Factura',
+		categoria:"Trabajo",
+		importante:false,
+		archivos:"factura.pdf"
+	},
+
+]
