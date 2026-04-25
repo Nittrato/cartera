@@ -15,7 +15,7 @@ module.exports = {
 				card: '#1B1A25',
 				border: '#23222D',
 				/* Colores de botones y textos */
-				color: '#5A65FF',
+				color: '#4E65FF',
 				primario: '#FFFFFF',
 				segundario: '#696873',
 				/* Colores transparentes */
@@ -39,7 +39,7 @@ module.exports = {
 			},
 			fontSize: {
 				// es un titulo grande
-				h1: '3rem',
+				h1: '2.5rem',
 				// es un titulo mediano
 				h2: '1.8rem',
 				// es un subtitulo

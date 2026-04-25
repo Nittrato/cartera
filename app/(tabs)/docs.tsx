@@ -21,19 +21,19 @@ export default function Docs() {
 				showsVerticalScrollIndicator={false}
 			>
 				<Texto className='text-segundario text-h3 m-5'>
-						Personales
-					</Texto>
+					Personales
+				</Texto>
 				<View className='flex px-5 flex-row flex-wrap gap-5 justify-self-auto'>
 
 					{/* Personales */}
 					{documentos.filter(doc => doc.categoria === 'Personal').map(documento => (
 						<ScaleButton key={documento.id}>
 
-							<View className='flex flex-col justify-between bg-card p-5 w-52 h-36 border border-border rounded-rounded2'>
+							<View className="flex flex-col justify-between bg-card border-border p-5 w-52 h-36 border rounded-rounded2">
 								<Texto className='text-primario text-h3'>{documento.name}</Texto>
 								<View className='flex flex-row justify-between items-center'>
 									<Texto className='text-primario text-h1'>1</Texto>
-									<View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+									<View className={`w-boton h-boton ${documento.importante ? 'bg-color' : 'bg-trans'} border-trans rounded-rounded items-center justify-center`}>
 										<Note1 color='white' variant='Bold' size={20} />
 									</View>
 								</View>
@@ -42,21 +42,21 @@ export default function Docs() {
 					))}
 				</View>
 
-				
+
 				<Texto className='text-segundario text-h3 m-5'>
-						Trabajo
-					</Texto>
+					Trabajo
+				</Texto>
 				<View className='flex px-5 flex-row flex-wrap gap-5 justify-self-auto'>
-					
+
 					{/* Trabajo */}
 					{documentos.filter(doc => doc.categoria === 'Trabajo').map(documento => (
 						<ScaleButton key={documento.id}>
 
-							<View className='flex flex-col justify-between bg-card p-5 w-52 h-36 border border-border rounded-rounded2'>
+							<View className="flex flex-col justify-between bg-card border-border p-5 w-52 h-36 border rounded-rounded2">
 								<Texto className='text-primario text-h3'>{documento.name}</Texto>
 								<View className='flex flex-row justify-between items-center'>
 									<Texto className='text-primario text-h1'>1</Texto>
-									<View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+									<View className={`w-boton h-boton ${documento.importante ? 'bg-color' : 'bg-trans'} border-trans rounded-rounded items-center justify-center`}>
 										<Note1 color='white' variant='Bold' size={20} />
 									</View>
 								</View>

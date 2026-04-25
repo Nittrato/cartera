@@ -1,10 +1,11 @@
-import { View, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import Texto from '../../components/Texto';
-import { perfil, contras, tarjetas } from '../../lib/data';
+import { perfil, contras, tarjetas, documentos } from '../../lib/data';
 import ContrasList from '../../components/ContrasList';
 import TarjetaCard from '../../components/TarjetaCard';
 import { router } from 'expo-router';
 import { ScaleButton, FadeSlideView } from '../../components/AnimatedElements';
+import { UserOctagon, Note1 } from 'iconsax-react-nativejs';
 
 export default function Home() {
 	const { nombre } = perfil;
@@ -31,8 +32,24 @@ export default function Home() {
 				</Texto>
 			</View>
 
-			{/* pin de tarjetas favoritas */}
+			{/* datos personales */}
+			<View className='flex mx-6 my-10 flex-row justify-between'>
+				<View className='flex flex-col justify-between bg-card p-5 w-[14.5rem] h-40 border border-border rounded-rounded2 z-50'>
+					<Texto className='text-primario text-h3'>Documentos</Texto>
+					<View className='flex flex-row justify-between items-center'>
+						<Texto className='text-primario text-h1'>{documentos.length}</Texto>
+						<View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+							<Note1 color='white' variant='Bold' size={20} />
+						</View>
+					</View>
+				</View>
+				<View className='bg-color flex flex-col gap-2 w-[14.5rem] h-40 justify-center items-center rounded-rounded2 absolute right-0 top-8'>
+					<UserOctagon color='white' variant='Bold' size={40} />
+					<Text className='text-primario text-h2 font-doto'>{perfil.dni}</Text>
+				</View>
+			</View>
 
+			{/* pin de tarjetas favoritas */}
 			<ScrollView
 				className="flex-1"
 				showsHorizontalScrollIndicator={false}
@@ -47,7 +64,7 @@ export default function Home() {
 									router.push(`/tarjeta/${tarjeta.id}`)
 								}
 								className='w-screen px-5'
-								
+
 							>
 								<TarjetaCard
 									numero={tarjeta.numero}

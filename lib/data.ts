@@ -204,22 +204,32 @@ export const documentos = [
 		id: '1',
 		name: 'DNIsss',
 		categoria:"Personal",
-		importante:false,
-		archivos:"dni.pdf"
+		importante:true,
 	},
 	{
 		id: '2',
 		name: 'pasaporte',
 		categoria:"Personal",
 		importante:false,
-		archivos:"pasaporte.pdf, elpase.pdf"
 	},
 	{
 		id: '3',
 		name: 'Factura',
 		categoria:"Trabajo",
 		importante:false,
-		archivos:"factura.pdf"
 	},
+	{
+		id: '4',
+		name: 'Certificado',
+		categoria:"Trabajo",
+		importante:true,
+	},
+	{
+		id: '5',
+		name: 'pasaporte',
+		categoria:"Personal",
+		importante:false,
+	},
+	
 
 ]
