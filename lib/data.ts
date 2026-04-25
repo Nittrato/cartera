@@ -19,7 +19,7 @@ const visaIcon = require('../assets/icons/visa.png');
 
 export const perfil = {
 	nombre: 'Carlos',
-	dni:"95056649",
+	dni:"34234234",
 };
 
 export const contras = [
