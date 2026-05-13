@@ -6,7 +6,7 @@ import {
 	ArrowDown2,
 	Copy,
 } from 'iconsax-react-nativejs';
-import { FadeSlideView} from '../../components/AnimatedElements';
+import { FadeSlideView } from '../../components/AnimatedElements';
 import { contras } from '../../lib/data';
 import HeroBar from '../../components/HeroBar';
 export default function ContraPage() {
@@ -21,10 +21,10 @@ export default function ContraPage() {
 			{/* Hero Section */}
 			<HeroBar
 				title={contra.name}
-				rightIcon={<TickCircle color="white" size={20}/>}
+				rightIcon={<TickCircle color="white" size={20} />}
 				onRightPress={() => router.back()}
 			/>
-			
+
 			<View className="flex-1">
 				{/* icon */}
 				<View className="flex h-60 justify-center items-center">
@@ -50,7 +50,7 @@ export default function ContraPage() {
 
 				<FadeSlideView>
 					<View className="flex mx-5 mt-16 gap-6">
-					
+
 						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
 							<Texto className="text-primario text-h3 mx-2">
 								{contra.categoria}
@@ -86,8 +86,8 @@ export default function ContraPage() {
 								<Copy color="white" size={16} />
 							</View>
 						</View>
-					
-				</View>
+
+					</View>
 				</FadeSlideView>
 			</View>
 		</View>
