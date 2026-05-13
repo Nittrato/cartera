@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { View, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { View, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
 import Texto from '../../components/Texto';
 import {
 	TickCircle,
@@ -16,7 +16,27 @@ import * as Clipboard from 'expo-clipboard';
 export default function ContraPage() {
 	const { id } = useLocalSearchParams<{ id: string }>();
 	const contra = contras.find(contra => contra.id === id);
+
+	const [isEditing, setIsEditing] = useState(false);
 	const [showCopied, setShowCopied] = useState(false);
+
+	const [editedData, setEditedData] = useState({
+		name: '',
+		email: '',
+		password: '',
+		categoria: '',
+	});
+
+	useEffect(() => {
+		if (contra) {
+			setEditedData({
+				name: contra.name,
+				email: contra.email,
+				password: contra.password,
+				categoria: contra.categoria,
+			});
+		}
+	}, [contra]);
 
 	const copyToClipboard = async (text: string) => {
 		await Clipboard.setStringAsync(text);
@@ -27,14 +47,32 @@ export default function ContraPage() {
 
 	if (!contra) return null;
 
+	const handleHeaderAction = () => {
+		if (isEditing) {
+			// Guardamos los cambios en el objeto original (afecta a lib/data en memoria)
+			contra.name = editedData.name;
+			contra.email = editedData.email;
+			contra.password = editedData.password;
+			contra.categoria = editedData.categoria;
+			setIsEditing(false);
+		} else {
+			setIsEditing(true);
+		}
+	};
 
 	return (
 		<View className="flex-1 bg-fondo">
 			{/* Hero Section */}
 			<HeroBar
-				title={contra.name}
-				rightIcon={<Edit color="white" size={20} />}
-				onRightPress={() => router.back()}
+				title={editedData.name}
+				rightIcon={
+					isEditing ? (
+						<TickCircle color="white" size={24} />
+					) : (
+						<Edit color="white" size={20} />
+					)
+				}
+				onRightPress={handleHeaderAction}
 			/>
 
 			<View className="flex-1">
@@ -64,20 +102,28 @@ export default function ContraPage() {
 					<View className="flex mx-5 mt-16 gap-6">
 
 						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
-							<Texto className="text-primario text-h3 mx-2">
-								{contra.categoria}
-							</Texto>
+							<TextInput
+								className="text-primario text-h3 mx-2 flex-1 h-full"
+								value={editedData.categoria}
+								onChangeText={(t) => setEditedData({ ...editedData, categoria: t })}
+								editable={isEditing}
+								style={{ fontFamily: 'GoogleSans' }}
+							/>
 							<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
 								<ArrowDown2 color="white" size={16} />
 							</View>
 						</View>
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
-							<Texto className="text-primario text-h3 mx-2">
-								{contra.name}
-							</Texto>
+							<TextInput
+								className="text-primario text-h3 mx-2 flex-1 h-full"
+								value={editedData.name}
+								onChangeText={(t) => setEditedData({ ...editedData, name: t })}
+								editable={isEditing}
+								style={{ fontFamily: 'GoogleSans' }}
+							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.name)}
+								onPress={() => copyToClipboard(editedData.name)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />
@@ -85,11 +131,15 @@ export default function ContraPage() {
 						</View>
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
-							<Texto className="text-primario text-h3 mx-2">
-								{contra.email}
-							</Texto>
+							<TextInput
+								className="text-primario text-h3 mx-2 flex-1 h-full"
+								value={editedData.email}
+								onChangeText={(t) => setEditedData({ ...editedData, email: t })}
+								editable={isEditing}
+								style={{ fontFamily: 'GoogleSans' }}
+							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.email)}
+								onPress={() => copyToClipboard(editedData.email)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />
@@ -97,17 +147,20 @@ export default function ContraPage() {
 						</View>
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
-							<Texto className="text-primario text-h3 mx-2">
-								{contra.password}
-							</Texto>
+							<TextInput
+								className="text-primario text-h3 mx-2 flex-1 h-full"
+								value={editedData.password}
+								onChangeText={(t) => setEditedData({ ...editedData, password: t })}
+								editable={isEditing}
+								style={{ fontFamily: 'GoogleSans' }}
+							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.password)}
+								onPress={() => copyToClipboard(editedData.password)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
 						</View>
-
 					</View>
 				</FadeSlideView>
 			</View>
