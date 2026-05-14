@@ -14,7 +14,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		GoogleSans: require('../assets/fonts/GoogleSansFlex.ttf'),
-		Doto:require('../assets/fonts/Doto_Rounded-Black.ttf'),
+		Doto: require('../assets/fonts/Doto_Rounded-Black.ttf'),
 	});
 
 	useEffect(() => {
@@ -29,13 +29,13 @@ export default function RootLayout() {
 
 	return (
 		<SafeAreaProvider
-			style={{ flex: 1, backgroundColor: '#14131E', paddingTop: Constants.statusBarHeight }}
+			style={{ flex: 1, backgroundColor: '#111018', paddingTop: Constants.statusBarHeight }}
 		>
 			<StatusBar style="light" />
 			<Stack
 				screenOptions={{
 					headerShown: false,
-					contentStyle: { backgroundColor: '#14131E' },
+					contentStyle: { backgroundColor: '#111018' },
 					animation: 'fade_from_bottom'
 				}}
 			/>

@@ -11,9 +11,9 @@ module.exports = {
 		extend: {
 			colors: {
 				/* Colores de fondo */
-				fondo: '#15141F',
-				card: '#1B1A25',
-				border: '#23222D',
+				fondo: '#111018',
+				card: '#16151F',
+				border: '#1E1C2C',
 				/* Colores de botones y textos */
 				color: '#5A54FF',
 				primario: '#FFFFFF',

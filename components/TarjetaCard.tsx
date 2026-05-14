@@ -68,8 +68,8 @@ export default function TarjetaCard({
 			</View>
 			<View className="flex flex-row p-2 justify-between items-end">
 				<Text className="text-primario text-[2rem] font-doto tracking-[-1px] max-w-[80%]">
-						{mainText}
-					</Text>
+					{mainText}
+				</Text>
 				<View className="flex flex-col items-end">
 					<Texto className="text-base text-primario/50">
 						{bottomLabel}

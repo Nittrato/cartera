@@ -43,16 +43,16 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
                 {containerWidth > 0 && (
                     <Animated.View
                         style={[
-                            { 
+                            {
                                 position: 'absolute',
-                                width: tabWidth, 
+                                width: tabWidth,
                                 left: 6,
                                 zIndex: 0,
                             },
                             { transform: [{ translateX }] }
                         ]}
                     >
-                        <View className="bg-color h-[4.2rem] rounded-rounded"/>
+                        <View className="bg-color h-[4.2rem] rounded-rounded" />
                     </Animated.View>
                 )}
 
@@ -88,7 +88,7 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
 };
 
 const NavBarIcon = ({ name, isFocused }: { name: string; isFocused: boolean }) => {
-    const color = isFocused ? '#FFFFFF' : '#7E7E8F';
+    const color = isFocused ? '#FFFFFF' : '#696873';
     const variant = isFocused ? 'Bold' : 'Outline';
     const size = 20;
 

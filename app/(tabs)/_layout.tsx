@@ -8,14 +8,14 @@ export default function TabsLayout() {
 			screenOptions={{
 				headerShown: false,
 				animation: 'shift',
-				sceneStyle: { backgroundColor: '#14131E' },
+				sceneStyle: { backgroundColor: '#111018' },
 			}}
 		>
 			<Tabs.Screen
 				name="index"
 				options={{
 					title: 'Home',
-					
+
 				}}
 			/>
 			<Tabs.Screen
