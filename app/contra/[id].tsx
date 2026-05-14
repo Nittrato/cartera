@@ -21,12 +21,15 @@ export default function ContraPage() {
 	// cambiar parametros con editar
 	const [isEditing, setIsEditing] = useState(false);
 	const [showCopied, setShowCopied] = useState(false);
+	const [nombre, setNombre] = useState(contra?.name || '');
+	const [email, setEmail] = useState(contra?.email || '');
+	const [password, setPassword] = useState(contra?.password || '');
+
 
 	// menu desplegable de seleccionar categorias
-	const [categoria, setCategoria] = useState('');
-	const [isOpen, setIsOpen] = useState(false);
-
-	const categoriasUnicas = Array.from(new Set(contras.map(c => c.categoria)));
+	const [categoria, setCategoria] = useState(contra?.categoria || '');
+	const [isCatOpen, setIsCatOpen] = useState(false);
+	const categoriasUnicas = ['Personal', 'Trabajo', 'Entretenimiento'];
 
 	// copiar texto
 	const copyToClipboard = async (text: string) => {
@@ -35,6 +38,13 @@ export default function ContraPage() {
 		// Ocultar el mensaje después de 2 segundos
 		setTimeout(() => setShowCopied(false), 2000);
 	};
+
+	// componente principal de estado "Editar"
+	useEffect(() => {
+		if (!isEditing) {
+			setIsCatOpen(false);
+		}
+	}, [isEditing]);
 
 	if (!contra) return null;
 
@@ -81,50 +91,56 @@ export default function ContraPage() {
 					</TouchableOpacity>
 				</View>
 
+				{/* Inputs */}
 				<FadeSlideView>
 					<View className="flex mx-5 mt-16 gap-6">
 
-						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
-							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
-								placeholder="Categoría"
-								placeholderTextColor="#696873"
-								value={categoria}
-								onChangeText={setCategoria}
-							/>
-							<TouchableOpacity
-								onPress={() => setIsOpen(!isOpen)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
-								<ArrowDown2 color="white" size={16} />
-							</TouchableOpacity>
-						</View>
+						<TouchableOpacity
+							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
+							activeOpacity={isEditing ? 0.7 : 1}
+							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
+						>
+							<Texto className="mx-2 flex-1 text-primario text-h3">
+								{categoria}
+							</Texto>
+							{isEditing && (
+								<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+									<ArrowDown2 color="white" size={16} />
+								</View>
+							)}
+						</TouchableOpacity>
 
-						{isOpen && (
-							<View className=" rounded-rounded2 bg-card border border-border overflow-hidden">
-								{categoriasUnicas.map((item, index) => (
-									<TouchableOpacity
-										key={index}
-										onPress={() => {
-											setCategoria(item);
-											setIsOpen(false);
-										}}
-										className=" p-8"
-									>
-										<Texto className=" text-primario text-h3">{item}</Texto>
-									</TouchableOpacity>
-								))}
-							</View>
+						{/* Menu desplegable de categoria */}
+						{isCatOpen && (
+							<FadeSlideView>
+								<View className=" rounded-rounded2 bg-card border border-border overflow-hidden">
+									{categoriasUnicas.map((item, index) => (
+										<TouchableOpacity
+											key={index}
+											onPress={() => {
+												setCategoria(item);
+												setIsCatOpen(false);
+											}}
+											className=" p-8"
+										>
+											<Texto className=" text-primario text-h3">{item}</Texto>
+										</TouchableOpacity>
+									))}
+								</View>
+							</FadeSlideView>
+
 						)}
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
 								className="text-primario text-h3 mx-2 flex-1 h-full"
-								value={contra.name}
+								value={nombre}
+								onChangeText={setNombre}
 								editable={isEditing}
 								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.name)}
+								onPress={() => copyToClipboard(nombre)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />
@@ -134,12 +150,13 @@ export default function ContraPage() {
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
 								className="text-primario text-h3 mx-2 flex-1 h-full"
-								value={contra.email}
+								value={email}
+								onChangeText={setEmail}
 								editable={isEditing}
 								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.email)}
+								onPress={() => copyToClipboard(email)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />
@@ -149,12 +166,13 @@ export default function ContraPage() {
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
 								className="text-primario text-h3 mx-2 flex-1 h-full"
-								value={contra.password}
+								value={password}
+								onChangeText={setPassword}
 								editable={isEditing}
 								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
-								onPress={() => copyToClipboard(contra.password)}
+								onPress={() => copyToClipboard(password)}
 								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
 							>
 								<Copy color="white" size={16} />

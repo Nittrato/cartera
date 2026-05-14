@@ -8,7 +8,6 @@ import {
 } from 'iconsax-react-nativejs';
 import { FadeSlideView } from '../../components/AnimatedElements';
 import HeroBar from '../../components/HeroBar';
-import { contras } from '../../lib/data';
 
 
 const googleIcon = require('../../assets/icons/google.png');
@@ -59,7 +58,7 @@ export default function AddContra() {
     const [categoria, setCategoria] = useState('');
     const [isCatOpen, setIsCatOpen] = useState(false);
 
-    const categoriasUnicas = Array.from(new Set(contras.map(c => c.categoria)));
+    const categoriasUnicas = ['Personal', 'Trabajo', 'Entretenimiento'];
 
 
     return (
@@ -129,20 +128,18 @@ export default function AddContra() {
                 <FadeSlideView>
                     <View className="flex mx-5 mt-16 gap-6">
 
-                        <View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
-                            <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
-                                placeholder="Categoría"
-                                placeholderTextColor="#696873"
-                                value={categoria}
-                                onChangeText={setCategoria}
-                            />
-                            <TouchableOpacity
-                                onPress={() => setIsCatOpen(!isCatOpen)}
-                                className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+                        <TouchableOpacity
+                            onPress={() => setIsCatOpen(!isCatOpen)}
+                            activeOpacity={0.7}
+                            className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
+                        >
+                            <Texto className={`mx-2 flex-1 ${categoria ? 'text-primario' : 'text-segundario'} text-h3`}>
+                                {categoria || "Seleccionar Categoría"}
+                            </Texto>
+                            <View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
                                 <ArrowDown2 color="white" size={16} />
-                            </TouchableOpacity>
-                        </View>
+                            </View>
+                        </TouchableOpacity>
 
                         {/* Menu desplegable de categoria */}
                         {isCatOpen && (
@@ -157,7 +154,7 @@ export default function AddContra() {
                                             }}
                                             className=" p-8"
                                         >
-                                            <Texto className=" text-segundario text-h3">{item}</Texto>
+                                            <Texto className=" text-primario text-h3">{item}</Texto>
                                         </TouchableOpacity>
                                     ))}
                                 </View>

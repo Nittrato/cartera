@@ -12,7 +12,7 @@ export default function Tarjetas() {
 			<HeroBar
 				title="Tarjetas"
 				rightIcon={<Add color="white" size={20} />}
-				onRightPress={() => router.back()}
+				onRightPress={() => router.push('/tarjeta/AddTarjeta')}
 			/>
 
 			<ScrollView
