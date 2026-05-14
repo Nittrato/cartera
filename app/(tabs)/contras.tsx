@@ -3,7 +3,6 @@ import { View, ScrollView } from 'react-native';
 import HeroBar from '../../components/HeroBar';
 import { Add } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
-import Texto from '../../components/Texto';
 import CategoryFilter from '../../components/CategoryFilter';
 import ContrasList from '../../components/ContrasList';
 import { contras } from '../../lib/data';
@@ -34,8 +33,8 @@ export default function Contras() {
 			{/* Hero Section */}
 			<HeroBar
 				title="Contraseñas"
-				rightIcon={<Add color="white" size={20}/>}
-				onRightPress={() => router.back()}
+				rightIcon={<Add color="white" size={20} />}
+				onRightPress={() => router.push('/contra/AddContra')}
 			/>
 
 			<ScrollView
