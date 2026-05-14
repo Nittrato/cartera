@@ -14,14 +14,21 @@ import HeroBar from '../../components/HeroBar';
 import * as Clipboard from 'expo-clipboard';
 
 export default function ContraPage() {
+	// parametros para poder usar conta.id
 	const { id } = useLocalSearchParams<{ id: string }>();
 	const contra = contras.find(contra => contra.id === id);
 
+	// cambiar parametros con editar
 	const [isEditing, setIsEditing] = useState(false);
 	const [showCopied, setShowCopied] = useState(false);
 
+	// seleccionar categorias
+	const [categoria, setCategoria] = useState('');
+	const [isOpen, setIsOpen] = useState(false);
 
+	const categoriasUnicas = Array.from(new Set(contras.map(c => c.categoria)));
 
+	// copiar texto
 	const copyToClipboard = async (text: string) => {
 		await Clipboard.setStringAsync(text);
 		setShowCopied(true);
@@ -80,14 +87,34 @@ export default function ContraPage() {
 						<View className="bg-card rounded-rounded2 h-[5.5rem] px-5 border  border-border  flex-row items-center justify-between">
 							<TextInput
 								className="text-primario text-h3 mx-2 flex-1 h-full"
-								value={contra.categoria}
-								editable={isEditing}
-								style={{ fontFamily: 'GoogleSans' }}
+								placeholder="Categoría"
+								placeholderTextColor="#696873"
+								value={categoria}
+								onChangeText={setCategoria}
 							/>
-							<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+							<TouchableOpacity
+								onPress={() => setIsOpen(!isOpen)}
+								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
 								<ArrowDown2 color="white" size={16} />
-							</View>
+							</TouchableOpacity>
 						</View>
+
+						{isOpen && (
+							<View className=" rounded-rounded2 bg-card border border-border overflow-hidden">
+								{categoriasUnicas.map((item, index) => (
+									<TouchableOpacity
+										key={index}
+										onPress={() => {
+											setCategoria(item);
+											setIsOpen(false);
+										}}
+										className=" p-8"
+									>
+										<Texto className=" text-primario text-h3">{item}</Texto>
+									</TouchableOpacity>
+								))}
+							</View>
+						)}
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
