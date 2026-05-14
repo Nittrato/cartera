@@ -22,7 +22,7 @@ export default function ContraPage() {
 	const [isEditing, setIsEditing] = useState(false);
 	const [showCopied, setShowCopied] = useState(false);
 
-	// seleccionar categorias
+	// menu desplegable de seleccionar categorias
 	const [categoria, setCategoria] = useState('');
 	const [isOpen, setIsOpen] = useState(false);
 
