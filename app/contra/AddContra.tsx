@@ -24,29 +24,33 @@ const protonmailIcon = require('../../assets/icons/protonmail.png');
 const wifiIcon = require('../../assets/icons/wifi.png');
 const idcardIcon = require('../../assets/icons/id-card.png');
 
+// enlaze de iconos con colores
 const availableIcons = [
-    googleIcon,
-    facebookIcon,
-    discordIcon,
-    spotifyIcon,
-    twitchIcon,
-    steamIcon,
-    mercadoIcon,
-    curseforgeIcon,
-    defenderIcon,
-    protonmailIcon,
-    wifiIcon,
-    idcardIcon,
+    { icon: googleIcon, color: '#4285F4' },
+    { icon: facebookIcon, color: '#0866ff' },
+    { icon: discordIcon, color: '#5865F2' },
+    { icon: spotifyIcon, color: '#1ED760' },
+    { icon: twitchIcon, color: '#9146ff' },
+    { icon: steamIcon, color: '#009ee3' },
+    { icon: mercadoIcon, color: '#009ee3' },
+    { icon: curseforgeIcon, color: '#f16436' },
+    { icon: defenderIcon, color: '#143de0' },
+    { icon: protonmailIcon, color: '#6d4aff' },
+    { icon: wifiIcon, color: '#38B9FF' },
+    { icon: idcardIcon, color: '#424A60' },
 ];
 
 
 export default function AddContra() {
     // parametros para poder usar conta.id
     const { id } = useLocalSearchParams<{ id: string }>();
-    const contra = contras.find(contra => contra.id === id);
+    // const contra = contras.find(contra => contra.id === id); // No se usa en AddContra
 
     // Estado para el ícono seleccionado
-    const [selectedIcon, setSelectedIcon] = useState(require("../../assets/icons/default.png"));
+    const [selectedItem, setSelectedItem] = useState({
+        icon: require("../../assets/icons/default.png"),
+        color: "#ffffff"
+    });
 
     // menu desplegable de icon
     const [isIconOpen, setIsIconOpen] = useState(false);
@@ -78,10 +82,18 @@ export default function AddContra() {
                 <View className="flex h-60 justify-center items-center">
                     <TouchableOpacity
                         onPress={() => setIsIconOpen(!isIconOpen)}
-                        className="flex h-[7rem] w-[7rem] bg-card border border-border rounded-[3rem] items-center justify-center"
+                        style={{
+                            backgroundColor: `${selectedItem.color}30`,
+                            shadowColor: selectedItem.color,
+                            shadowOpacity: 0.3,
+                            shadowRadius: 70,
+
+                            elevation: 50,
+                        }}
+                        className="flex h-[7rem] w-[7rem] rounded-[3rem] items-center justify-center"
                     >
                         <Image
-                            source={selectedIcon}
+                            source={selectedItem.icon}
                             style={{ width: 40, height: 40 }}
                             resizeMode="contain"
                         />
@@ -93,16 +105,16 @@ export default function AddContra() {
                     <FadeSlideView>
                         <View className="flex-row flex-wrap mx-5 p-5 justify-between gap-y-5 rounded-rounded2 bg-card border border-border">
 
-                            {availableIcons.map((icon, index) => (
+                            {availableIcons.map((item, index) => (
                                 <TouchableOpacity
                                     key={index}
                                     onPress={() => {
-                                        setSelectedIcon(icon);
+                                        setSelectedItem(item);
                                         setIsIconOpen(false);
                                     }}
                                     className="h-[5.4rem] w-[5.4rem] rounded-rounded2 bg-trans border border-trans items-center justify-center"
                                 >
-                                    <Image source={icon} style={{ width: 28, height: 28 }} resizeMode="contain" />
+                                    <Image source={item.icon} style={{ width: 28, height: 28 }} resizeMode="contain" />
                                 </TouchableOpacity>
                             ))}
                         </View>
