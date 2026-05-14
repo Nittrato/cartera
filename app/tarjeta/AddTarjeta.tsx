@@ -31,20 +31,22 @@ export default function AddTarjeta() {
     const [categoria, setCategoria] = useState('');
     const [isCatOpen, setIsCatOpen] = useState(false);
 
+    const categoriasUnicas = ['Visa', 'Mastercard'];
+
+    // indice de change colors
     const [colorIndex, setColorIndex] = useState(0);
 
+    // formulario
     const [nombre, setNombre] = useState('');
     const [titular, setTitular] = useState('');
     const [numero, setNumero] = useState('');
     const [fecha, setFecha] = useState('');
     const [cvv, setCvv] = useState('');
 
-    const categoriasUnicas = ['Visa', 'Mastercard'];
 
     const { id } = useLocalSearchParams<{ id: string }>();
     const tarjeta = tarjetas.find(tarjeta => tarjeta.id === id);
     const [isFlipped, setIsFlipped] = useState(false);
-    const [isFavorite, setIsFavorite] = useState(tarjeta?.favorito || false);
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
     const handleFlip = () => {
@@ -61,13 +63,7 @@ export default function AddTarjeta() {
         setColorIndex((prev) => (prev + 1) % availableColors.length);
     };
 
-    const handleFavorite = () => {
-        const newFavorite = !isFavorite;
-        setIsFavorite(newFavorite);
-        if (tarjeta) {
-            tarjeta.favorito = newFavorite;
-        }
-    };
+
 
     const frontInterpolate = flipAnimation.interpolate({
         inputRange: [0, 1],
@@ -94,76 +90,83 @@ export default function AddTarjeta() {
                 rightIcon={<TickCircle color="white" size={20} />}
                 onRightPress={() => router.back()}
             />
-            <ScrollView>
-                {/* tarjeta */}
-                <View className="flex mx-5">
-                    {/* Front of card */}
-                    <Animated.View
-                        style={[
-                            styles.cardContainer,
-                            frontAnimatedStyle,
-                            { backfaceVisibility: 'hidden', position: 'absolute' },
-                        ]}
-                    >
-                        <TarjetaCard
-                            numero={numero || '**** **** **** ****'}
-                            Icon={
-                                categoria === 'Visa' ? visaIcon :
-                                    categoria === 'Mastercard' ? masterIcon :
-                                        require('../../assets/icons/default.png')
-                            }
-                            name={nombre || '******'}
-                            fecha={fecha || '--/--'}
-                            colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
-                            variant="front"
-                        />
-                    </Animated.View>
 
-                    {/* Back of card */}
-                    <Animated.View
-                        style={[
-                            styles.cardContainer,
-                            backAnimatedStyle,
-                            { backfaceVisibility: 'hidden' },
-                        ]}
-                    >
-                        <TarjetaCard
-                            titular={titular || '****** ******'}
-                            Icon={
-                                categoria === 'Visa' ? visaIcon :
-                                    categoria === 'Mastercard' ? masterIcon :
-                                        require('../../assets/icons/default.png')
-                            }
-                            name={nombre || '******'}
-                            cvv={cvv || '---'}
-                            colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
-                            variant="back"
-                        />
-                    </Animated.View>
-                </View>
+            {/* tarjeta */}
+            <View className="flex mx-5">
+                {/* Front of card */}
+                <Animated.View
+                    style={[
+                        styles.cardContainer,
+                        frontAnimatedStyle,
+                        { backfaceVisibility: 'hidden', position: 'absolute' },
+                    ]}
+                >
+                    <TarjetaCard
+                        numero={numero || '**** **** **** ****'}
+                        Icon={
+                            categoria === 'Visa' ? visaIcon :
+                                categoria === 'Mastercard' ? masterIcon :
+                                    require('../../assets/icons/default.png')
+                        }
+                        name={nombre || '******'}
+                        fecha={fecha || '--/--'}
+                        colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
+                        variant="front"
+                    />
+                </Animated.View>
 
-                {/* botones */}
-                <View className="bg-card my-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
-                    {/* flip */}
-                    <TouchableOpacity
-                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                        activeOpacity={0.6}
-                        onPress={handleFlip}
-                    >
-                        <Refresh color="white" size={20} />
-                    </TouchableOpacity>
+                {/* Back of card */}
+                <Animated.View
+                    style={[
+                        styles.cardContainer,
+                        backAnimatedStyle,
+                        { backfaceVisibility: 'hidden' },
+                    ]}
+                >
+                    <TarjetaCard
+                        titular={titular || '****** ******'}
+                        Icon={
+                            categoria === 'Visa' ? visaIcon :
+                                categoria === 'Mastercard' ? masterIcon :
+                                    require('../../assets/icons/default.png')
+                        }
+                        name={nombre || '******'}
+                        cvv={cvv || '---'}
+                        colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
+                        variant="back"
+                    />
+                </Animated.View>
+            </View>
 
-                    {/* cambiar de color */}
-                    <TouchableOpacity
-                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                        activeOpacity={0.6}
-                        onPress={handleColor}
-                    >
-                        <ColorSwatch color="white" size={20} />
-                    </TouchableOpacity>
+            {/* botones */}
+            <View className="bg-card my-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
+                {/* flip */}
+                <TouchableOpacity
+                    className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                    activeOpacity={0.6}
+                    onPress={handleFlip}
+                >
+                    <Refresh color="white" size={20} />
+                </TouchableOpacity>
+
+                {/* cambiar de color */}
+                <TouchableOpacity
+                    className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                    activeOpacity={0.6}
+                    onPress={handleColor}
+                >
+                    <ColorSwatch color="white" size={20} />
+                </TouchableOpacity>
 
 
-                </View>
+            </View>
+
+            <ScrollView className="flex-1"
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ paddingBottom: 100 }}>
+
+
+
 
                 {/* formulario */}
                 <FadeSlideView>
