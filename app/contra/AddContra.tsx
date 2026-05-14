@@ -49,7 +49,7 @@ export default function AddContra() {
     // Estado para el ícono seleccionado
     const [selectedItem, setSelectedItem] = useState({
         icon: require("../../assets/icons/default.png"),
-        color: "#ffffff"
+        color: "#5865F2"
     });
 
     // menu desplegable de icon
