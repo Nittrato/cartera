@@ -75,7 +75,7 @@ export default function AddContra() {
             <ScrollView
                 className="flex-1"
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 100 }}
+                contentContainerStyle={{ paddingBottom: 20 }}
             >
                 {/* icon */}
                 <View className="flex h-60 justify-center items-center">

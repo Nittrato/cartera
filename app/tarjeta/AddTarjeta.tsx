@@ -49,6 +49,7 @@ export default function AddTarjeta() {
     const [isFlipped, setIsFlipped] = useState(false);
     const flipAnimation = useRef(new Animated.Value(0)).current;
 
+    // flip animation
     const handleFlip = () => {
         Animated.spring(flipAnimation, {
             toValue: isFlipped ? 0 : 1,
@@ -59,12 +60,13 @@ export default function AddTarjeta() {
         setIsFlipped(!isFlipped);
     };
 
+    // cambiar de color
     const handleColor = () => {
         setColorIndex((prev) => (prev + 1) % availableColors.length);
     };
 
 
-
+    // animacion de tarjeta
     const frontInterpolate = flipAnimation.interpolate({
         inputRange: [0, 1],
         outputRange: ['0deg', '180deg'],
@@ -83,6 +85,36 @@ export default function AddTarjeta() {
         transform: [{ rotateY: backInterpolate }],
     };
 
+    // seleccionardor de fecha automatica
+    const handleFechaChange = (text: string) => {
+        // Eliminar cualquier cosa que no sea un número
+        const cleaned = text.replace(/[^0-9]/g, '');
+
+        let formatted = cleaned;
+        if (cleaned.length > 2) {
+            // Insertar la barra después del mes
+            formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2, 4)}`;
+        }
+
+        setFecha(formatted);
+    };
+
+    // seleccionardor de numero de tarjeta automatica
+    const handleNumeroChange = (text: string) => {
+        // Eliminar cualquier cosa que no sea un número
+        const cleaned = text.replace(/[^0-9]/g, '');
+
+        // Limitar a 16 dígitos y agrupar de a 4 con espacios
+        const formatted = cleaned
+            .slice(0, 16)
+            .match(/.{1,4}/g)
+            ?.join(' ') || '';
+
+        setNumero(formatted);
+    };
+
+
+
     return (
         <View className="flex-1">
             <HeroBar
@@ -92,7 +124,7 @@ export default function AddTarjeta() {
             />
 
             {/* tarjeta */}
-            <View className="flex mx-5">
+            <View className="flex mx-5 mb-4">
                 {/* Front of card */}
                 <Animated.View
                     style={[
@@ -138,34 +170,32 @@ export default function AddTarjeta() {
                 </Animated.View>
             </View>
 
-            {/* botones */}
-            <View className="bg-card my-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
-                {/* flip */}
-                <TouchableOpacity
-                    className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                    activeOpacity={0.6}
-                    onPress={handleFlip}
-                >
-                    <Refresh color="white" size={20} />
-                </TouchableOpacity>
 
-                {/* cambiar de color */}
-                <TouchableOpacity
-                    className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                    activeOpacity={0.6}
-                    onPress={handleColor}
-                >
-                    <ColorSwatch color="white" size={20} />
-                </TouchableOpacity>
-
-
-            </View>
 
             <ScrollView className="flex-1"
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 100 }}>
+                contentContainerStyle={{ paddingBottom: 20 }}>
 
+                {/* botones */}
+                <View className="bg-card mb-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
+                    {/* flip */}
+                    <TouchableOpacity
+                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                        activeOpacity={0.6}
+                        onPress={handleFlip}
+                    >
+                        <Refresh color="white" size={20} />
+                    </TouchableOpacity>
 
+                    {/* cambiar de color */}
+                    <TouchableOpacity
+                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                        activeOpacity={0.6}
+                        onPress={handleColor}
+                    >
+                        <ColorSwatch color="white" size={20} />
+                    </TouchableOpacity>
+                </View>
 
 
                 {/* formulario */}
@@ -231,7 +261,9 @@ export default function AddTarjeta() {
                                 className="text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Numero de Tarjeta"
                                 value={numero}
-                                onChangeText={setNumero}
+                                onChangeText={handleNumeroChange}
+                                keyboardType="number-pad"
+                                maxLength={19} // 16 números + 3 espacios
                                 placeholderTextColor="#696873"
                             />
 
@@ -242,7 +274,9 @@ export default function AddTarjeta() {
                                     className="text-primario text-h3 mx-2 flex-1 h-full"
                                     placeholder="Fecha"
                                     value={fecha}
-                                    onChangeText={setFecha}
+                                    onChangeText={handleFechaChange}
+                                    keyboardType="number-pad"
+                                    maxLength={5}
                                     placeholderTextColor="#696873"
                                 />
 
@@ -252,7 +286,9 @@ export default function AddTarjeta() {
                                     className="text-primario text-h3 mx-2 flex-1 h-full"
                                     placeholder="Cvv"
                                     value={cvv}
-                                    onChangeText={setCvv}
+                                    onChangeText={(text) => setCvv(text.replace(/[^0-9]/g, ''))}
+                                    keyboardType="number-pad"
+                                    maxLength={3}
                                     placeholderTextColor="#696873"
                                 />
 
