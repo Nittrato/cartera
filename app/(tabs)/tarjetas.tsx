@@ -32,7 +32,7 @@ export default function Tarjetas() {
 				showsVerticalScrollIndicator={false}
 			>
 				<FadeSlideView>
-					<View className="flex-1 gap-4 mx-5 pt-4">
+					<View className="flex-1 gap-4 mx-5">
 						{allTarjetas.map(tarjeta => ( // Usar el estado allTarjetas
 							<ScaleButton key={tarjeta.id} onPress={() => router.push(`/tarjeta/${tarjeta.id}`)}>
 								<TarjetaCard

@@ -79,7 +79,7 @@ export default function AddContra() {
         };
 
         contras.push(newContra);
-        router.back();
+        router.replace('/contras'); // Navega directamente a la pestaña de contraseñas
     };
 
     const categoriasUnicas = ['Personal', 'Trabajo', 'Entretenimiento'];

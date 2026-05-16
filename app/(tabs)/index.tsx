@@ -12,15 +12,14 @@ import { useFocusEffect } from '@react-navigation/native'; // Importar useFocusE
 export default function Home() {
 	const { nombre } = perfil;
 
-	// Obtener los últimos 5 elementos
-	const recentContras = contras.slice(-5);
-
 	// Estado para las tarjetas favoritas, se actualizará al enfocar la pantalla
 	const [favoriteCards, setFavoriteCards] = useState(tarjetas.filter(tarjeta => tarjeta.favorito));
+	const [recentContras, setRecentContras] = useState(contras.slice(-5));
 
 	useFocusEffect( // Re-evaluar las tarjetas favoritas cada vez que la pantalla Home se enfoca
 		useCallback(() => {
 			setFavoriteCards(tarjetas.filter(tarjeta => tarjeta.favorito));
+			setRecentContras(contras.slice(-5));
 		}, [])
 	);
 
