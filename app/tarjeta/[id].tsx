@@ -84,7 +84,7 @@ export default function TarjetPage() {
 							Icon={tarjeta.Icon}
 							name={tarjeta.name}
 							fecha={tarjeta.fecha}
-							colors={tarjeta.colors as unknown as readonly [string, string, ...string[]]}
+							colors={tarjeta.colors}
 							variant="front"
 						/>
 					</Animated.View>
@@ -102,7 +102,7 @@ export default function TarjetPage() {
 							Icon={tarjeta.Icon}
 							name={tarjeta.name}
 							cvv={tarjeta.cvv}
-							colors={tarjeta.colors as unknown as readonly [string, string, ...string[]]}
+							colors={tarjeta.colors}
 							variant="back"
 						/>
 					</Animated.View>
@@ -144,7 +144,7 @@ export default function TarjetPage() {
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<Texto className="text-primario text-h3 mx-2">
 								{tarjeta.name}
-						</Texto>
+							</Texto>
 							<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
 								<Copy color="white" size={16} />
 							</View>

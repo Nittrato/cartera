@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import Texto from '../../components/Texto';
 import { perfil, contras, tarjetas, documentos } from '../../lib/data';
 import ContrasList from '../../components/ContrasList';
@@ -6,6 +6,8 @@ import TarjetaCard from '../../components/TarjetaCard';
 import { router } from 'expo-router';
 import { ScaleButton, FadeSlideView } from '../../components/AnimatedElements';
 import { UserOctagon, Note1 } from 'iconsax-react-nativejs';
+import { useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native'; // Importar useFocusEffect
 
 export default function Home() {
 	const { nombre } = perfil;
@@ -13,8 +15,14 @@ export default function Home() {
 	// Obtener los últimos 5 elementos
 	const recentContras = contras.slice(-5);
 
-	// Filtrar tarjetas favoritas
-	const favoriteCards = tarjetas.filter(tarjeta => tarjeta.favorito);
+	// Estado para las tarjetas favoritas, se actualizará al enfocar la pantalla
+	const [favoriteCards, setFavoriteCards] = useState(tarjetas.filter(tarjeta => tarjeta.favorito));
+
+	useFocusEffect( // Re-evaluar las tarjetas favoritas cada vez que la pantalla Home se enfoca
+		useCallback(() => {
+			setFavoriteCards(tarjetas.filter(tarjeta => tarjeta.favorito));
+		}, [])
+	);
 
 	return (
 		<ScrollView
@@ -71,13 +79,7 @@ export default function Home() {
 									Icon={tarjeta.Icon}
 									name={tarjeta.name}
 									fecha={tarjeta.fecha}
-									colors={
-										tarjeta.colors as unknown as readonly [
-											string,
-											string,
-											...string[],
-										]
-									}
+									colors={tarjeta.colors}
 									variant="front"
 								/>
 							</ScaleButton>

@@ -3,6 +3,7 @@ import { View, ScrollView, TouchableOpacity, Animated, StyleSheet, TextInput } f
 import HeroBar from '../../components/HeroBar';
 import {
     TickCircle,
+    Star1,
     Refresh,
     ColorSwatch,
     ArrowDown2,
@@ -10,20 +11,19 @@ import {
 import Texto from '../../components/Texto';
 import { FadeSlideView } from '../../components/AnimatedElements';
 import TarjetaCard from '../../components/TarjetaCard';
-import { tarjetas } from '../../lib/data';
+import { tarjetas, Tarjeta, CardColors } from '../../lib/data';
 import { useRef, useState } from 'react';
 
 const masterIcon = require('../../assets/icons/mastercard.png');
 const visaIcon = require('../../assets/icons/visa.png');
 
 
-const availableColors = [
+const availableColors: CardColors[] = [
     ['#424A60', '#1A1E26'],
     ['#5A54FF', '#2E2A8F'],
     ['#f16436', '#bd421b'],
     ['#1Ea760', '#107a43'],
     ['#227fff', '#1254b3'],
-
 ];
 
 export default function AddTarjeta() {
@@ -42,12 +42,35 @@ export default function AddTarjeta() {
     const [numero, setNumero] = useState('');
     const [fecha, setFecha] = useState('');
     const [cvv, setCvv] = useState('');
+    const [favorito, setFavorito] = useState(false); // Por defecto, una nueva tarjeta no es favorita
 
-
-    const { id } = useLocalSearchParams<{ id: string }>();
-    const tarjeta = tarjetas.find(tarjeta => tarjeta.id === id);
     const [isFlipped, setIsFlipped] = useState(false);
     const flipAnimation = useRef(new Animated.Value(0)).current;
+
+    // Función para guardar la nueva tarjeta en la data
+    const handleSave = () => {
+        // Generar un ID único basado en el valor más alto actual
+        const maxId = tarjetas.length > 0 ? tarjetas.reduce((max, t) => Math.max(max, parseInt(t.id)), 0) : 0;
+        const nextId = (maxId + 1).toString();
+
+        const newTarjeta: Tarjeta = {
+            id: nextId,
+            name: nombre || 'Nueva Tarjeta',
+            Icon: categoria === 'Visa' ? visaIcon :
+                categoria === 'Mastercard' ? masterIcon :
+                    require('../../assets/icons/default.png'),
+            colors: [...availableColors[colorIndex]], // Copia para asegurar mutabilidad
+            banco: categoria.toLowerCase() || 'visa',
+            titular: titular || 'TITULAR',
+            numero: numero || '**** **** **** ****',
+            fecha: fecha || '00/00',
+            cvv: cvv || '000',
+            favorito: favorito,
+        };
+
+        tarjetas.push(newTarjeta);
+        router.back();
+    };
 
     // flip animation
     const handleFlip = () => {
@@ -120,7 +143,7 @@ export default function AddTarjeta() {
             <HeroBar
                 title="Nueva Tarjeta"
                 rightIcon={<TickCircle color="white" size={20} />}
-                onRightPress={() => router.back()}
+                onRightPress={handleSave}
             />
 
             {/* tarjeta */}
@@ -142,7 +165,7 @@ export default function AddTarjeta() {
                         }
                         name={nombre || '******'}
                         fecha={fecha || '--/--'}
-                        colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
+                        colors={availableColors[colorIndex]}
                         variant="front"
                     />
                 </Animated.View>
@@ -164,7 +187,7 @@ export default function AddTarjeta() {
                         }
                         name={nombre || '******'}
                         cvv={cvv || '---'}
-                        colors={availableColors[colorIndex] as unknown as readonly [string, string, ...string[]]}
+                        colors={availableColors[colorIndex]}
                         variant="back"
                     />
                 </Animated.View>
@@ -194,6 +217,15 @@ export default function AddTarjeta() {
                         onPress={handleColor}
                     >
                         <ColorSwatch color="white" size={20} />
+                    </TouchableOpacity>
+
+                    {/* favorito */}
+                    <TouchableOpacity
+                        className={`rounded-full h-boton w-boton items-center justify-center border border-border ${favorito ? 'bg-color' : 'bg-trans'}`}
+                        activeOpacity={0.6}
+                        onPress={() => setFavorito(!favorito)}
+                    >
+                        <Star1 color="white" size={20} variant={favorito ? "Bold" : "Linear"} />
                     </TouchableOpacity>
                 </View>
 

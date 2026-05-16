@@ -16,6 +16,20 @@ const idcardIcon = require('../assets/icons/id-card.png');
 const masterIcon = require('../assets/icons/mastercard.png');
 const visaIcon = require('../assets/icons/visa.png');
 
+export type CardColors = string[];
+
+export interface Tarjeta {
+	id: string;
+	name: string;
+	Icon: any;
+	colors: CardColors;
+	banco: string;
+	titular: string;
+	numero: string;
+	fecha: string;
+	cvv: string;
+	favorito: boolean;
+}
 
 export const perfil = {
 	nombre: 'Carlos',
@@ -133,7 +147,7 @@ export const contras = [
 	},
 ];
 
-export const tarjetas = [
+export const tarjetas: Tarjeta[] = [
 	{
 		id: '1',
 		name: 'Brubank',

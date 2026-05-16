@@ -7,6 +7,7 @@ import {
     ArrowDown2,
 } from 'iconsax-react-nativejs';
 import { FadeSlideView } from '../../components/AnimatedElements';
+import { contras } from '../../lib/data';
 import HeroBar from '../../components/HeroBar';
 
 
@@ -58,6 +59,29 @@ export default function AddContra() {
     const [categoria, setCategoria] = useState('');
     const [isCatOpen, setIsCatOpen] = useState(false);
 
+    // Estados para controlar los inputs
+    const [nombre, setNombre] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    const handleSave = () => {
+        const maxId = contras.reduce((max, c) => Math.max(max, parseInt(c.id)), 0);
+        const nextId = (maxId + 1).toString();
+
+        const newContra = {
+            id: nextId,
+            name: nombre || 'Nueva Contraseña',
+            Icon: selectedItem.icon,
+            color: selectedItem.color,
+            categoria: categoria || 'Personal',
+            email: email,
+            password: password,
+        };
+
+        contras.push(newContra);
+        router.back();
+    };
+
     const categoriasUnicas = ['Personal', 'Trabajo', 'Entretenimiento'];
 
 
@@ -67,7 +91,7 @@ export default function AddContra() {
             <HeroBar
                 title="Nueva Contraseña"
                 rightIcon={<TickCircle color="white" size={20} />}
-                onRightPress={() => router.back()}
+                onRightPress={handleSave}
             />
 
 
@@ -167,6 +191,8 @@ export default function AddContra() {
                                 className="text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Nombre"
                                 placeholderTextColor="#696873"
+                                value={nombre}
+                                onChangeText={setNombre}
                             />
                         </View>
 
@@ -175,6 +201,8 @@ export default function AddContra() {
                                 className="text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Email / Usuario"
                                 placeholderTextColor="#696873"
+                                value={email}
+                                onChangeText={setEmail}
                             />
                         </View>
 
@@ -183,6 +211,8 @@ export default function AddContra() {
                                 className="text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Contraseña"
                                 placeholderTextColor="#696873"
+                                value={password}
+                                onChangeText={setPassword}
                             />
                         </View>
 

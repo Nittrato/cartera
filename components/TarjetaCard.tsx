@@ -10,7 +10,7 @@ interface TarjetaCardProps {
 	fecha?: string;
 	titular?: string;
 	cvv?: string;
-	colors: readonly [string, string, ...string[]] | readonly [string, string];
+	colors: any;
 	style?: ViewStyle;
 	variant?: 'front' | 'back';
 }
