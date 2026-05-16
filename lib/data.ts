@@ -71,12 +71,6 @@ export const documentos = [
 		categoria:"Trabajo",
 		importante:true,
 	},
-	{
-		id: '5',
-		name: 'pasaporte',
-		categoria:"Personal",
-		importante:false,
-	},
 	
 
 ]
