@@ -204,7 +204,7 @@ export default function AddTarjeta() {
                     {/* flip */}
                     <TouchableOpacity
                         className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                        activeOpacity={0.6}
+
                         onPress={handleFlip}
                     >
                         <Refresh color="white" size={20} />
@@ -213,7 +213,7 @@ export default function AddTarjeta() {
                     {/* cambiar de color */}
                     <TouchableOpacity
                         className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-                        activeOpacity={0.6}
+
                         onPress={handleColor}
                     >
                         <ColorSwatch color="white" size={20} />
@@ -222,7 +222,7 @@ export default function AddTarjeta() {
                     {/* favorito */}
                     <TouchableOpacity
                         className={`rounded-full h-boton w-boton items-center justify-center border border-border ${favorito ? 'bg-color' : 'bg-trans'}`}
-                        activeOpacity={0.6}
+
                         onPress={() => setFavorito(!favorito)}
                     >
                         <Star1 color="white" size={20} variant={favorito ? "Bold" : "Linear"} />
@@ -235,7 +235,7 @@ export default function AddTarjeta() {
                     <View className="flex mx-5 gap-6">
                         <TouchableOpacity
                             onPress={() => setIsCatOpen(!isCatOpen)}
-                            activeOpacity={0.7}
+
                             className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
                         >
                             <Texto className={`mx-2 flex-1 ${categoria ? 'text-primario' : 'text-segundario'} text-h3`}>

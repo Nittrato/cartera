@@ -154,7 +154,7 @@ export default function AddContra() {
 
                         <TouchableOpacity
                             onPress={() => setIsCatOpen(!isCatOpen)}
-                            activeOpacity={0.7}
+
                             className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
                         >
                             <Texto className={`mx-2 flex-1 ${categoria ? 'text-primario' : 'text-segundario'} text-h3`}>

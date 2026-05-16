@@ -132,7 +132,7 @@ export default function ContraPage() {
 				<View className="flex h-60 justify-center items-center">
 					<TouchableOpacity
 						onPress={() => isEditing && setIsIconOpen(!isIconOpen)}
-						activeOpacity={isEditing ? 0.7 : 1}
+
 						style={{
 							backgroundColor: `${selectedItem.color}30`,
 							shadowColor: selectedItem.color,
@@ -180,7 +180,7 @@ export default function ContraPage() {
 
 						<TouchableOpacity
 							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
-							activeOpacity={isEditing ? 0.7 : 1}
+
 							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
 						>
 							<Texto className="mx-2 flex-1 text-primario text-h3">

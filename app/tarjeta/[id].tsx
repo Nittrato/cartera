@@ -215,7 +215,7 @@ export default function TarjetPage() {
 					{/* flip */}
 					<TouchableOpacity
 						className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
-						activeOpacity={0.6}
+
 						onPress={handleFlip}
 					>
 						<Refresh color="white" size={20} />
@@ -234,7 +234,7 @@ export default function TarjetPage() {
 					{/* favorito */}
 					<TouchableOpacity
 						className={`rounded-full h-boton w-boton items-center justify-center border border-border ${isFavorite ? 'bg-color' : 'bg-trans'}`}
-						activeOpacity={0.6}
+
 						onPress={handleFavorite}
 					>
 						<Star1 color={'white'} size={20} />
@@ -246,7 +246,6 @@ export default function TarjetPage() {
 					<View className="flex mx-5 gap-6">
 						<TouchableOpacity
 							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
-							activeOpacity={isEditing ? 0.7 : 1}
 							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
 						>
 							<Texto className="mx-2 flex-1 text-primario text-h3">
