@@ -44,7 +44,7 @@ export default function Home() {
 			showsVerticalScrollIndicator={false}
 		>
 			{/* presentacion */}
-			<View className='flex flex-row pt-16 mx-6 justify-between'>
+			<View className='flex flex-row pt-12 mx-6 justify-between'>
 				<View className="flex flex-col">
 					<Texto className="text-segundario text-h3">
 						Bienvenido de nuevo👏
@@ -53,7 +53,7 @@ export default function Home() {
 						Bienvenido {nombreInput || ' *****'}
 					</Texto>
 				</View>
-				<TouchableOpacity onPress={() => setIsDniOpen(!isDniOpen)} className='border border-border w-boton h-boton rounded-rounded items-center justify-center' >
+				<TouchableOpacity onPress={() => setIsDniOpen(!isDniOpen)} className='w-boton h-boton rounded-rounded items-center justify-center' >
 					<ArrowDown2 color="#696873" size={20} />
 				</TouchableOpacity>
 

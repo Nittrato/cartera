@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, TouchableOpacity, LayoutChangeEvent, Animated, Platform } from 'react-native';
+import { View, TouchableOpacity, LayoutChangeEvent, Animated, Platform, StyleSheet } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import {
     Home,
@@ -37,7 +37,7 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
             <View
                 onLayout={onLayout}
                 className="flex-row native:bg-card web:bg-card/50 web:backdrop-blur-md border border-border h-boton2 rounded-rounded2 items-center px-1.5"
-                style={{ width: '100%', maxWidth: 500 }}
+                style={[styles.shadow, { width: '100%', maxWidth: 500 }]}
             >
                 {/* Indicador Animado (Pill) */}
                 {containerWidth > 0 && (
@@ -101,11 +101,15 @@ const NavBarIcon = ({ name, isFocused }: { name: string; isFocused: boolean }) =
     }
 };
 
+const styles = StyleSheet.create({
+    shadow: {
+        ...Platform.select({
+            android: {
+                // En Android, la elevación es la única forma de hacer sombras nativas
+                elevation: 20,
+            },
+        }),
+    },
+});
+
 export default NavBar;
-
-
-
-
-
-
-

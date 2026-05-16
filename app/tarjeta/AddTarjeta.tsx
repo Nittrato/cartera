@@ -225,7 +225,7 @@ export default function AddTarjeta() {
 
                         onPress={() => setFavorito(!favorito)}
                     >
-                        <Star1 color="white" size={20} variant={favorito ? "Bold" : "Linear"} />
+                        <Star1 color="white" size={20} />
                     </TouchableOpacity>
                 </View>
 
