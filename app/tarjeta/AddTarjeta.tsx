@@ -21,9 +21,9 @@ const visaIcon = require('../../assets/icons/visa.png');
 const availableColors: CardColors[] = [
     ['#424A60', '#1A1E26'],
     ['#5A54FF', '#2E2A8F'],
-    ['#f16436', '#bd421b'],
-    ['#1Ea760', '#107a43'],
-    ['#227fff', '#1254b3'],
+    ['#f16436', '#A53A16'],
+    ['#1Ea760', '#0F5732'],
+    ['#3388FF', '#004099'],
 ];
 
 export default function AddTarjeta() {
