@@ -26,14 +26,22 @@ module.exports = {
 				rounded: '2rem',
 				rounded2: '2.2rem',
 			},
-			height: {
-				boton: '4rem',
-				boton2: '5rem',
+			height: { // Actualizado a 'alto' y 'alto2'
+				alto: '4rem',
+				alto2: '5rem',
 			},
-			width: {
-				boton: '4rem',
+			width: { // Actualizado a 'alto' y 'alto2'
+				ancho: '4rem',
+				ancho2: '5rem',
 			},
-			fontFamily: {
+			// espacios de pantalla
+			margin:{
+				screen:"1.25rem"
+			},
+			padding:{
+				screen:"1.25rem"
+			},
+			fontFamily: { // Establecemos GoogleSans como la fuente 'sans' por defecto
 				sans: ['GoogleSans'],
 				doto: ['Doto'],
 			},

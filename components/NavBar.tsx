@@ -33,16 +33,16 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
     }, [state.index, tabWidth]);
 
     return (
-        <View className="absolute bottom-6 w-full items-center px-5">
+        <View className="absolute bottom-5 w-full items-center px-screen">
             <View
                 onLayout={onLayout}
-                className="flex-row native:bg-card web:bg-card/50 web:backdrop-blur-md border border-border h-boton2 rounded-rounded2 items-center px-1.5"
+                className="flex-row native:bg-card web:bg-card/50 web:backdrop-blur-md border border-border h-alto2 rounded-rounded2 items-center px-1.5"
                 style={[styles.shadow, { width: '100%', maxWidth: 500 }]}
             >
                 {/* Indicador Animado (Pill) */}
                 {containerWidth > 0 && (
                     <Animated.View
-                        style={[
+                        style={[ // Usando h-alto2
                             {
                                 position: 'absolute',
                                 width: tabWidth,
@@ -76,7 +76,6 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
                             key={route.key}
                             onPress={onPress}
                             className="flex-1 items-center justify-center z-10 h-full"
-                            activeOpacity={0.6}
                         >
                             <NavBarIcon name={route.name} isFocused={isFocused} />
                         </TouchableOpacity>

@@ -154,7 +154,7 @@ export default function ContraPage() {
 				{/* Menu desplegable de iconos */}
 				{isIconOpen && (
 					<FadeSlideView>
-						<View className="flex-row flex-wrap mx-5 p-5 justify-between gap-y-5 rounded-rounded2 bg-card border border-border">
+						<View className="flex-row flex-wrap mx-screen p-5 justify-between gap-y-5 rounded-rounded2 bg-card border border-border">
 							{availableIcons.map((item, index) => (
 								<TouchableOpacity
 									key={index}
@@ -174,7 +174,7 @@ export default function ContraPage() {
 
 				{/* Formulario */}
 				<FadeSlideView>
-					<View className="flex mx-5 mt-16 gap-6">
+					<View className="flex mx-screen mt-16 gap-6">
 
 						{/* Categoria */}
 
@@ -187,7 +187,7 @@ export default function ContraPage() {
 								{categoria}
 							</Texto>
 							{isEditing && (
-								<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+								<View className="boton2">
 									<ArrowDown2 color="white" size={16} />
 								</View>
 							)}
@@ -206,7 +206,7 @@ export default function ContraPage() {
 											}}
 											className=" p-8"
 										>
-											<Texto className=" text-primario text-h3">{item}</Texto>
+											<Texto className="text-primario text-h3">{item}</Texto>
 										</TouchableOpacity>
 									))}
 								</View>
@@ -220,11 +220,10 @@ export default function ContraPage() {
 								value={nombre}
 								onChangeText={setNombre}
 								editable={isEditing}
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(nombre)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
@@ -236,11 +235,10 @@ export default function ContraPage() {
 								value={email}
 								onChangeText={setEmail}
 								editable={isEditing}
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(email)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
@@ -252,11 +250,10 @@ export default function ContraPage() {
 								value={password}
 								onChangeText={setPassword}
 								editable={isEditing}
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(password)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>

@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { View, ScrollView, TouchableOpacity, Animated, StyleSheet, TextInput } from 'react-native';
+import Texto from '../../components/Texto';
 import HeroBar from '../../components/HeroBar';
 import {
     TickCircle,
@@ -8,7 +9,6 @@ import {
     ColorSwatch,
     ArrowDown2,
 } from 'iconsax-react-nativejs';
-import Texto from '../../components/Texto';
 import { FadeSlideView } from '../../components/AnimatedElements';
 import TarjetaCard from '../../components/TarjetaCard';
 import { tarjetas, Tarjeta, CardColors } from '../../lib/data';
@@ -147,7 +147,7 @@ export default function AddTarjeta() {
             />
 
             {/* tarjeta */}
-            <View className="flex mx-5 mb-4">
+            <View className="flex mx-screen mb-4">
                 {/* Front of card */}
                 <Animated.View
                     style={[
@@ -203,7 +203,7 @@ export default function AddTarjeta() {
                 <View className="bg-card mb-4 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
                     {/* flip */}
                     <TouchableOpacity
-                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                        className="bg-trans boton"
 
                         onPress={handleFlip}
                     >
@@ -212,7 +212,7 @@ export default function AddTarjeta() {
 
                     {/* cambiar de color */}
                     <TouchableOpacity
-                        className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+                        className="bg-trans boton"
 
                         onPress={handleColor}
                     >
@@ -221,7 +221,7 @@ export default function AddTarjeta() {
 
                     {/* favorito */}
                     <TouchableOpacity
-                        className={`rounded-full h-boton w-boton items-center justify-center border border-border ${favorito ? 'bg-color' : 'bg-trans'}`}
+                        className={`boton ${favorito ? 'bg-color' : 'bg-trans'}`}
 
                         onPress={() => setFavorito(!favorito)}
                     >
@@ -232,7 +232,7 @@ export default function AddTarjeta() {
 
                 {/* formulario */}
                 <FadeSlideView>
-                    <View className="flex mx-5 gap-6">
+                    <View className="flex mx-screen gap-6">
                         <TouchableOpacity
                             onPress={() => setIsCatOpen(!isCatOpen)}
 
@@ -241,7 +241,7 @@ export default function AddTarjeta() {
                             <Texto className={`mx-2 flex-1 ${categoria ? 'text-primario' : 'text-segundario'} text-h3`}>
                                 {categoria || "Seleccionar Categoría"}
                             </Texto>
-                            <View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+                            <View className="boton2">
                                 <ArrowDown2 color="white" size={16} />
                             </View>
                         </TouchableOpacity>
@@ -259,7 +259,7 @@ export default function AddTarjeta() {
                                             }}
                                             className=" p-8"
                                         >
-                                            <Texto className=" text-primario text-h3">{item}</Texto>
+                                            <Texto className="text-primario text-h3">{item}</Texto>
                                         </TouchableOpacity>
                                     ))}
                                 </View>

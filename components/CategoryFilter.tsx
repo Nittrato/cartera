@@ -1,4 +1,4 @@
-import { View, ScrollView, TouchableOpacity } from 'react-native';
+import { View, ScrollView, Text } from 'react-native';
 import Texto from './Texto';
 import { ScaleButton } from '../components/AnimatedElements';
 
@@ -21,7 +21,7 @@ export default function CategoryFilter({
 			showsHorizontalScrollIndicator={false}
 			horizontal
 		>
-			<View className="flex flex-row gap-4 px-4">
+			<View className="flex flex-row gap-4 px-screen">
 				{categories.map(categoria => {
 					const isSelected = selectedCategory === categoria;
 					return (
@@ -29,25 +29,23 @@ export default function CategoryFilter({
 							key={categoria}
 							activeOpacity={0.8}
 							onPress={() => onSelectCategory(categoria)}
-							className={`flex flex-row p-4 rounded-rounded justify-center items-center ${
-								isSelected
-									? 'bg-color'
-									: 'bg-card border border-border'
-							}`}
+							className={`flex flex-row rounded-rounded justify-center items-center p-4 ${isSelected
+								? 'bg-color'
+								: 'bg-card border border-border'
+								}`}
 						>
 							<Texto className="text-primario text-h4 mx-2">
 								{categoria}
 							</Texto>
 							<View
-								className={`flex w-8 h-8 rounded-full items-center justify-center ${
-									isSelected ? 'bg-primario' : 'bg-trans'
-								}`}
+								className={`flex w-8 h-8 rounded-full items-center justify-center ${isSelected ? 'bg-primario' : 'bg-trans'
+									}`}
 							>
 								<Texto
 									className={
-										isSelected
+										`${isSelected
 											? 'text-color text-base'
-											: 'text-primario text-base'
+											: 'text-primario text-base'}`
 									}
 								>
 									{getCategoryCount(categoria)}

@@ -2,19 +2,17 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
-import '../global.css';
-
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import '../global.css';
 
-// Prevenir que la splash screen se oculte automáticamente
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		GoogleSans: require('../assets/fonts/GoogleSansFlex.ttf'),
-		Doto: require('../assets/fonts/Doto_Rounded-Black.ttf'),
+		Doto: require('../assets/fonts/Doto-Black.ttf'),
 	});
 
 	useEffect(() => {
@@ -31,7 +29,7 @@ export default function RootLayout() {
 		<SafeAreaProvider
 			style={{ flex: 1, backgroundColor: '#111018', paddingTop: Constants.statusBarHeight }}
 		>
-			<StatusBar style="light" />
+			<StatusBar />
 			<Stack
 				screenOptions={{
 					headerShown: false,
@@ -42,4 +40,3 @@ export default function RootLayout() {
 		</SafeAreaProvider>
 	);
 }
-

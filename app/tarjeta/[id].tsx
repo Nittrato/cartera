@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { View, ScrollView, TouchableOpacity, Animated, StyleSheet, TextInput } from 'react-native';
+import Texto from '../../components/Texto';
 import HeroBar from '../../components/HeroBar';
 import {
 	TickCircle,
@@ -11,7 +12,6 @@ import {
 	Trash,
 	ColorSwatch,
 } from 'iconsax-react-nativejs';
-import Texto from '../../components/Texto';
 import { tarjetas, CardColors } from '../../lib/data';
 import { FadeSlideView } from '../../components/AnimatedElements';
 import TarjetaCard from '../../components/TarjetaCard';
@@ -169,7 +169,7 @@ export default function TarjetPage() {
 			/>
 
 			{/* tarjeta */}
-			<View className="flex mx-5 mb-4">
+			<View className="flex mx-screen mb-4">
 				{/* Front of card */}
 				<Animated.View
 					style={[
@@ -214,7 +214,7 @@ export default function TarjetPage() {
 				<View className="bg-card mb-6 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
 					{/* flip */}
 					<TouchableOpacity
-						className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+						className="boton bg-trans"
 
 						onPress={handleFlip}
 					>
@@ -224,7 +224,7 @@ export default function TarjetPage() {
 					{/* color swatch (solo en modo edición) */}
 					{isEditing && (
 						<TouchableOpacity
-							className="bg-trans rounded-full h-boton w-boton items-center justify-center border border-border"
+							className="boton bg-trans"
 							onPress={() => setColorIndex((prev) => (prev + 1) % availableColors.length)}
 						>
 							<ColorSwatch color="white" size={20} />
@@ -233,7 +233,7 @@ export default function TarjetPage() {
 
 					{/* favorito */}
 					<TouchableOpacity
-						className={`rounded-full h-boton w-boton items-center justify-center border border-border ${isFavorite ? 'bg-color' : 'bg-trans'}`}
+						className={`boton ${isFavorite ? 'bg-color' : 'bg-trans'}`}
 
 						onPress={handleFavorite}
 					>
@@ -243,7 +243,7 @@ export default function TarjetPage() {
 
 				{/* formulario */}
 				<FadeSlideView>
-					<View className="flex mx-5 gap-6">
+					<View className="flex mx-screen gap-6">
 						<TouchableOpacity
 							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
 							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
@@ -252,7 +252,7 @@ export default function TarjetPage() {
 								{banco}
 							</Texto>
 							{isEditing && (
-								<View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+								<View className="boton2">
 									<ArrowDown2 color="white" size={16} />
 								</View>
 							)}
@@ -270,7 +270,7 @@ export default function TarjetPage() {
 											}}
 											className=" p-8"
 										>
-											<Texto className=" text-primario text-h3">{item}</Texto>
+											<Texto className="text-primario text-h3">{item}</Texto>
 										</TouchableOpacity>
 									))}
 								</View>
@@ -284,11 +284,10 @@ export default function TarjetPage() {
 								onChangeText={setNombre}
 								editable={isEditing}
 								placeholderTextColor="#696873"
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(nombre)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
@@ -301,11 +300,10 @@ export default function TarjetPage() {
 								onChangeText={setTitular}
 								editable={isEditing}
 								placeholderTextColor="#696873"
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(titular)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
@@ -319,11 +317,10 @@ export default function TarjetPage() {
 								editable={isEditing}
 								keyboardType="number-pad"
 								placeholderTextColor="#696873"
-								style={{ fontFamily: 'GoogleSans' }}
 							/>
 							<TouchableOpacity
 								onPress={() => copyToClipboard(numero)}
-								className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+								className="boton2"
 							>
 								<Copy color="white" size={16} />
 							</TouchableOpacity>
@@ -338,11 +335,10 @@ export default function TarjetPage() {
 									editable={isEditing}
 									keyboardType="number-pad"
 									placeholderTextColor="#696873"
-									style={{ fontFamily: 'GoogleSans' }}
 								/>
 								<TouchableOpacity
 									onPress={() => copyToClipboard(fecha)}
-									className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+									className="boton2"
 								>
 									<Copy color="white" size={16} />
 								</TouchableOpacity>
@@ -356,11 +352,10 @@ export default function TarjetPage() {
 									keyboardType="number-pad"
 									maxLength={3}
 									placeholderTextColor="#696873"
-									style={{ fontFamily: 'GoogleSans' }}
 								/>
 								<TouchableOpacity
 									onPress={() => copyToClipboard(cvv)}
-									className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center"
+									className="boton2"
 								>
 									<Copy color="white" size={16} />
 								</TouchableOpacity>

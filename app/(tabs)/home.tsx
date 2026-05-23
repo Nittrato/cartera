@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import Texto from '../../components/Texto';
 import { perfil, contras, tarjetas, documentos } from '../../lib/data';
 import ContrasList from '../../components/ContrasList';
@@ -31,8 +31,8 @@ export default function Home() {
             contentContainerStyle={{ paddingBottom: 100 }}
             showsVerticalScrollIndicator={false}
         >
-            <View className="flex flex-col mx-6 mt-12">
-                <Texto className="text-segundario text-h3">
+            <View className="flex flex-col mx-screen mt-12">
+                <Texto className="text-segundario text-h3 ">
                     Bienvenido de nuevo👏
                 </Texto>
                 <Texto className="text-primario text-h2">
@@ -40,12 +40,12 @@ export default function Home() {
                 </Texto>
             </View>
 
-            <View className='flex mx-6 my-10 flex-row justify-between'>
+            <View className='flex mx-screen my-10 flex-row justify-between'>
                 <View className='flex flex-col justify-between bg-card p-5 w-[14.5rem] h-40 border border-border rounded-rounded2 z-50'>
                     <Texto className='text-primario text-h3'>Documentos</Texto>
                     <View className='flex flex-row justify-between items-center'>
                         <Texto className='text-primario text-h1'>{documentos.length}</Texto>
-                        <View className='w-boton h-boton bg-trans border border-trans rounded-rounded items-center justify-center'>
+                        <View className='w-ancho h-alto bg-trans border border-trans rounded-rounded items-center justify-center'>
                             <Note1 color='white' variant='Bold' size={20} />
                         </View>
                     </View>
@@ -53,7 +53,7 @@ export default function Home() {
                 <TouchableOpacity onPress={() => router.push('/')} className='bg-color flex flex-col gap-2 w-[14.5rem] h-40 justify-center items-center rounded-rounded2 absolute right-0 top-8'>
 
                     <UserOctagon color='white' variant='Bold' size={40} />
-                    <Text className='text-primario text-h2 font-doto'>{dni}</Text>
+                    <Texto className='text-primario text-h2 font-doto'>{dni}</Texto>
                 </TouchableOpacity>
             </View>
 
@@ -70,7 +70,7 @@ export default function Home() {
                                 onPress={() =>
                                     router.push(`/tarjeta/${tarjeta.id}`)
                                 }
-                                className='w-screen px-5'
+                                className='w-screen px-screen'
                             >
                                 <TarjetaCard
                                     numero={tarjeta.numero}
@@ -87,7 +87,7 @@ export default function Home() {
             </ScrollView>
 
             <View className="flex flex-col">
-                <Texto className="text-segundario text-h3 mx-6">Reciente</Texto>
+                <Texto className="text-segundario text-h3 mx-screen">Reciente</Texto>
                 <ContrasList filteredContras={recentContras} />
             </View>
         </ScrollView>

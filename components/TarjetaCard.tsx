@@ -1,4 +1,4 @@
-import { View, Text, Image, ViewStyle } from 'react-native';
+import { View, Image, ViewStyle } from 'react-native';
 import Texto from './Texto';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ImageSourcePropType } from 'react-native';
@@ -41,12 +41,12 @@ export default function TarjetaCard({
 		>
 			{/* Fondo con patrón del número de la tarjeta */}
 			<View className="absolute inset-0 z-0 pointer-events-none">
-				<Text className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
+				<Texto className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
 					{patternText}
-				</Text>
-				<Text className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
+				</Texto>
+				<Texto className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
 					{patternText}
-				</Text>
+				</Texto>
 			</View>
 
 			{/* contenido */}
@@ -61,15 +61,15 @@ export default function TarjetaCard({
 					}}
 				/>
 				<View className="bg-fondo px-6 py-4 rounded-rounded">
-					<Text className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
+					<Texto className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
 						{name}
-					</Text>
+					</Texto>
 				</View>
 			</View>
 			<View className="flex flex-row p-2 justify-between items-end">
-				<Text className="text-primario text-[2rem] font-doto tracking-[-1px] max-w-[80%]">
+				<Texto className="text-primario text-[2rem] font-doto tracking-[-1px] max-w-[80%]">
 					{mainText}
-				</Text>
+				</Texto>
 				<View className="flex flex-col items-end">
 					<Texto className="text-base text-primario/50">
 						{bottomLabel}

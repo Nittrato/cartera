@@ -22,19 +22,19 @@ export default function ContrasList({ filteredContras }: ContrasListProps) {
 
 	return (
 		<FadeSlideView>
-			<View className="flex-1 gap-6 m-5">
+			<View className="flex-1 gap-6 m-screen">
 				{filteredContras.map(contra => (
 					<ScaleButton
 						key={contra.id}
 						onPress={() => router.push(`/contra/${contra.id}`)}
 						className="flex flex-row items-center gap-4 bg-card border border-border rounded-rounded2 p-4"
-						activeOpacity={0.6}
+
 					>
 						<View
 							style={{
 								backgroundColor: `${contra.color}30`,
 							}}
-							className="flex h-boton w-boton rounded-[1.8rem]  items-center justify-center"
+							className="flex h-alto w-ancho rounded-[1.8rem]  items-center justify-center"
 						>
 							<Image
 								source={contra.Icon}

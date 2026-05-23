@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, TouchableOpacity, Image, TextInput } from 'react-native';
-import { router } from 'expo-router';
 import Texto from '../components/Texto';
+import { router } from 'expo-router';
 import { TickCircle, User, Personalcard } from 'iconsax-react-nativejs';
 import { perfil } from '../lib/data';
 
@@ -61,7 +61,7 @@ export default function Login() {
             <View className='flex justify-center items-center my-4'>
                 <TouchableOpacity
                     onPress={handleLogin}
-                    className="bg-color flex-row gap-3 h-boton2 w-fit px-12 rounded-[3rem] items-center justify-center border border-border"
+                    className="bg-color flex-row gap-3 h-alto2 w-fit px-12 rounded-[3rem] items-center justify-center border border-border"
                 >
                     <Texto className="text-primario text-h3">
                         Entrar

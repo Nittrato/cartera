@@ -126,7 +126,7 @@ export default function AddContra() {
                 {/* Menu desplegable de iconos */}
                 {isIconOpen && (
                     <FadeSlideView>
-                        <View className="flex-row flex-wrap mx-5 p-5 justify-between gap-y-5 rounded-rounded2 bg-card border border-border">
+                        <View className="flex-row flex-wrap mx-screen p-5 justify-between gap-y-5 rounded-rounded2 bg-card border border-border">
 
                             {availableIcons.map((item, index) => (
                                 <TouchableOpacity
@@ -150,7 +150,7 @@ export default function AddContra() {
 
                 {/* Inputs */}
                 <FadeSlideView>
-                    <View className="flex mx-5 mt-16 gap-6">
+                    <View className="flex mx-screen mt-16 gap-6">
 
                         <TouchableOpacity
                             onPress={() => setIsCatOpen(!isCatOpen)}
@@ -160,7 +160,7 @@ export default function AddContra() {
                             <Texto className={`mx-2 flex-1 ${categoria ? 'text-primario' : 'text-segundario'} text-h3`}>
                                 {categoria || "Seleccionar Categoría"}
                             </Texto>
-                            <View className="bg-trans w-[3rem] h-[3rem] border border-trans rounded-[1.2rem] items-center justify-center">
+                            <View className="boton2">
                                 <ArrowDown2 color="white" size={16} />
                             </View>
                         </TouchableOpacity>
@@ -178,7 +178,7 @@ export default function AddContra() {
                                             }}
                                             className=" p-8"
                                         >
-                                            <Texto className=" text-primario text-h3">{item}</Texto>
+                                            <Texto className="text-primario text-h3">{item}</Texto>
                                         </TouchableOpacity>
                                     ))}
                                 </View>
