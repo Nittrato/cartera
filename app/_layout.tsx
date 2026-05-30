@@ -12,7 +12,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
 		GoogleSans: require('../assets/fonts/GoogleSansFlex.ttf'),
-		Doto: require('../assets/fonts/Doto-Black.ttf'),
+		Bus: require('../assets/fonts/Bus700.ttf')
 	});
 
 	useEffect(() => {

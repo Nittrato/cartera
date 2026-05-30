@@ -43,7 +43,7 @@ module.exports = {
 			},
 			fontFamily: { // Establecemos GoogleSans como la fuente 'sans' por defecto
 				sans: ['GoogleSans'],
-				doto: ['Doto'],
+				pixel:['Bus']
 			},
 			fontSize: {
 				// es un titulo grande
@@ -56,6 +56,7 @@ module.exports = {
 				h4: '1rem',
 				// es un texto pequeño
 				base: '0.8rem',
+				
 			},
 		},
 	},

@@ -1,35 +1,44 @@
 {
-	"expo": {
-		"name": "Cartera",
-		"slug": "cartera",
-		"version": "1.0.0",
-		"orientation": "portrait",
-		"icon": "./assets/shield.png",
-		"userInterfaceStyle": "dark",
-		"scheme": "cartera",
-		"splash": {
-			"image": "./assets/shield.png",
-			"resizeMode": "contain",
-			"backgroundColor": "#111018"
-		},
-		"ios": {
-			"supportsTablet": true
-		},
-		"android": {
-			"adaptiveIcon": {
-				"foregroundImage": "./assets/shield.png",
-				"backgroundColor": "#111018"
-			},
-			"edgeToEdgeEnabled": true
-		},
-		"web": {
-			"favicon": "./assets/favicon.png",
-			"bundler": "metro"
-		},
-		"plugins": ["expo-router"],
-		"experiments": {
-			"typedRoutes": true,
-			"newArchEnabled": true
-		}
-	}
+  "expo": {
+    "name": "Cartera",
+    "slug": "cartera",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/shield.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "cartera",
+    "splash": {
+      "image": "./assets/shield.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#111018"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.nitrato.cartera",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/shield.png",
+        "backgroundColor": "#111018"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "newArchEnabled": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "073ec77b-14e7-4894-8d48-4f4f524a8371"
+      }
+    }
+  }
 }

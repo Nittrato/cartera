@@ -41,10 +41,10 @@ export default function TarjetaCard({
 		>
 			{/* Fondo con patrón del número de la tarjeta */}
 			<View className="absolute inset-0 z-0 pointer-events-none">
-				<Texto className="absolute -left-10 bottom-12 text-[5rem] font-doto text-white opacity-15 line-clamp-1">
+				<Texto className="absolute -left-10 bottom-12 text-[5rem] font-pixel text-white opacity-15 line-clamp-1">
 					{patternText}
 				</Texto>
-				<Texto className="absolute -right-20 top-0 text-[7rem] font-doto text-white opacity-15 line-clamp-1">
+				<Texto className="absolute -right-20 top-0 text-[7rem] font-pixel text-white opacity-15 line-clamp-1">
 					{patternText}
 				</Texto>
 			</View>
@@ -61,13 +61,13 @@ export default function TarjetaCard({
 					}}
 				/>
 				<View className="bg-fondo px-6 py-4 rounded-rounded">
-					<Texto className="text-[1.5rem] text-primario font-doto tracking-[-1px]">
+					<Texto className="text-[1.5rem] text-primario font-pixel tracking-[-1px]">
 						{name}
 					</Texto>
 				</View>
 			</View>
 			<View className="flex flex-row p-2 justify-between items-end">
-				<Texto className="text-primario text-[2rem] font-doto tracking-[-1px] max-w-[80%]">
+				<Texto className="text-primario text-[2.1rem] font-pixel tracking-[-1px] max-w-[80%]">
 					{mainText}
 				</Texto>
 				<View className="flex flex-col items-end">

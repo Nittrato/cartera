@@ -53,7 +53,7 @@ export default function Home() {
                 <TouchableOpacity onPress={() => router.push('/')} className='bg-color flex flex-col gap-2 w-[14.5rem] h-40 justify-center items-center rounded-rounded2 absolute right-0 top-8'>
 
                     <UserOctagon color='white' variant='Bold' size={40} />
-                    <Texto className='text-primario text-h2 font-doto'>{dni}</Texto>
+                    <Texto className='text-primario text-h2 font-pixel'>{dni}</Texto>
                 </TouchableOpacity>
             </View>
 
