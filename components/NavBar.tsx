@@ -36,7 +36,7 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
         <View className="absolute bottom-5 w-full items-center px-screen">
             <View
                 onLayout={onLayout}
-                className="flex-row native:bg-card web:bg-card/50 web:backdrop-blur-md border border-border h-alto2 rounded-rounded2 items-center px-1.5"
+                className="flex-row bg-card border border-border h-alto2 rounded-rounded2 items-center px-1.5"
                 style={[styles.shadow, { width: '100%', maxWidth: 500 }]}
             >
                 {/* Indicador Animado (Pill) */}
