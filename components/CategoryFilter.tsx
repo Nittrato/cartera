@@ -1,6 +1,6 @@
 import { View, ScrollView, Text } from 'react-native';
-import Texto from './Texto';
-import { ScaleButton } from '../components/AnimatedElements';
+import Texto from '../template/Texto';
+import { ScaleButton } from '../template/AnimatedElements';
 
 interface CategoryFilterProps {
 	categories: string[];
@@ -29,24 +29,26 @@ export default function CategoryFilter({
 							key={categoria}
 							activeOpacity={0.8}
 							onPress={() => onSelectCategory(categoria)}
-							className={`flex flex-row rounded-rounded justify-center items-center p-4 ${isSelected
-								? 'bg-color'
-								: 'bg-card border border-border'
-								}`}
+							className={`flex flex-row rounded-rounded justify-center items-center p-4 ${
+								isSelected
+									? 'bg-color'
+									: 'bg-card border border-border'
+							}`}
 						>
 							<Texto className="text-primario text-h4 mx-2">
 								{categoria}
 							</Texto>
 							<View
-								className={`flex w-8 h-8 rounded-full items-center justify-center ${isSelected ? 'bg-primario' : 'bg-trans'
-									}`}
+								className={`flex w-8 h-8 rounded-full items-center justify-center ${
+									isSelected ? 'bg-primario' : 'bg-trans'
+								}`}
 							>
 								<Texto
-									className={
-										`${isSelected
+									className={`${
+										isSelected
 											? 'text-color text-base'
-											: 'text-primario text-base'}`
-									}
+											: 'text-primario text-base'
+									}`}
 								>
 									{getCategoryCount(categoria)}
 								</Texto>

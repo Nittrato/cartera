@@ -1,5 +1,5 @@
 import { View, Image, ViewStyle } from 'react-native';
-import Texto from './Texto';
+import Texto from '../template/Texto';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ImageSourcePropType } from 'react-native';
 

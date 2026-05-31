@@ -1,6 +1,6 @@
 import { View, Image } from 'react-native';
-import Texto from './Texto';
-import { ScaleButton, FadeSlideView } from '../components/AnimatedElements';
+import Texto from '../template/Texto';
+import { ScaleButton, FadeSlideView } from '../template/AnimatedElements';
 import { useRouter } from 'expo-router';
 
 interface ContraItem {
@@ -28,7 +28,6 @@ export default function ContrasList({ filteredContras }: ContrasListProps) {
 						key={contra.id}
 						onPress={() => router.push(`/contra/${contra.id}`)}
 						className="flex flex-row items-center gap-4 bg-card border border-border rounded-rounded2 p-4"
-
 					>
 						<View
 							style={{

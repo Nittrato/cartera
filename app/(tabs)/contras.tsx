@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { View, ScrollView } from 'react-native';
-import HeroBar from '../../components/HeroBar';
+import HeroBar from '../../template/HeroBar';
 import { Add } from 'iconsax-react-nativejs';
 import { router } from 'expo-router';
 import CategoryFilter from '../../components/CategoryFilter';
@@ -20,7 +20,8 @@ export default function Contras() {
 	// Estado para la lista completa de contraseñas, se actualizará al enfocar la pantalla
 	const [allContras, setAllContras] = useState(contras);
 
-	useFocusEffect( // Re-evaluar todas las contraseñas cada vez que la pantalla Contras se enfoca
+	useFocusEffect(
+		// Re-evaluar todas las contraseñas cada vez que la pantalla Contras se enfoca
 		useCallback(() => {
 			setAllContras([...contras]); // Crear una nueva referencia de array para forzar el re-renderizado
 		}, [])

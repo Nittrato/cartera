@@ -1,7 +1,14 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { View, ScrollView, TouchableOpacity, Animated, StyleSheet, TextInput } from 'react-native';
-import Texto from '../../components/Texto';
-import HeroBar from '../../components/HeroBar';
+import {
+	View,
+	ScrollView,
+	TouchableOpacity,
+	Animated,
+	StyleSheet,
+	TextInput,
+} from 'react-native';
+import Texto from '../../template/Texto';
+import HeroBar from '../../template/HeroBar';
 import {
 	TickCircle,
 	Refresh,
@@ -13,7 +20,7 @@ import {
 	ColorSwatch,
 } from 'iconsax-react-nativejs';
 import { tarjetas, CardColors } from '../../lib/data';
-import { FadeSlideView } from '../../components/AnimatedElements';
+import { FadeSlideView } from '../../template/AnimatedElements';
 import TarjetaCard from '../../components/TarjetaCard';
 import { useRef, useState, useEffect } from 'react';
 import * as Clipboard from 'expo-clipboard';
@@ -51,7 +58,9 @@ export default function TarjetPage() {
 	const initialColorIndex = availableColors.findIndex(
 		c => JSON.stringify(c) === JSON.stringify(tarjeta?.colors)
 	);
-	const [colorIndex, setColorIndex] = useState(initialColorIndex !== -1 ? initialColorIndex : 0);
+	const [colorIndex, setColorIndex] = useState(
+		initialColorIndex !== -1 ? initialColorIndex : 0
+	);
 
 	const [isFlipped, setIsFlipped] = useState(false);
 	const flipAnimation = useRef(new Animated.Value(0)).current;
@@ -84,9 +93,12 @@ export default function TarjetPage() {
 			tarjeta.fecha = fecha;
 			tarjeta.cvv = cvv;
 			tarjeta.colors = [...availableColors[colorIndex]];
-			tarjeta.Icon = banco.toLowerCase() === 'visa' ? visaIcon :
-				banco.toLowerCase() === 'mastercard' ? masterIcon :
-					require('../../assets/icons/default.png');
+			tarjeta.Icon =
+				banco.toLowerCase() === 'visa'
+					? visaIcon
+					: banco.toLowerCase() === 'mastercard'
+						? masterIcon
+						: require('../../assets/icons/default.png');
 		}
 		setIsEditing(!isEditing);
 	};
@@ -117,10 +129,11 @@ export default function TarjetPage() {
 
 	const handleNumeroChange = (text: string) => {
 		const cleaned = text.replace(/[^0-9]/g, '');
-		const formatted = cleaned
-			.slice(0, 16)
-			.match(/.{1,4}/g)
-			?.join(' ') || '';
+		const formatted =
+			cleaned
+				.slice(0, 16)
+				.match(/.{1,4}/g)
+				?.join(' ') || '';
 		setNumero(formatted);
 	};
 
@@ -130,9 +143,12 @@ export default function TarjetPage() {
 		}
 	}, [isEditing]);
 
-	const currentIcon = banco.toLowerCase() === 'visa' ? visaIcon :
-		banco.toLowerCase() === 'mastercard' ? masterIcon :
-			require('../../assets/icons/default.png');
+	const currentIcon =
+		banco.toLowerCase() === 'visa'
+			? visaIcon
+			: banco.toLowerCase() === 'mastercard'
+				? masterIcon
+				: require('../../assets/icons/default.png');
 
 	const frontInterpolate = flipAnimation.interpolate({
 		inputRange: [0, 1],
@@ -193,7 +209,13 @@ export default function TarjetPage() {
 					style={[
 						styles.cardContainer,
 						backAnimatedStyle,
-						{ backfaceVisibility: 'hidden', position: 'absolute', top: 0, left: 0, right: 0 },
+						{
+							backfaceVisibility: 'hidden',
+							position: 'absolute',
+							top: 0,
+							left: 0,
+							right: 0,
+						},
 					]}
 				>
 					<TarjetaCard
@@ -207,15 +229,16 @@ export default function TarjetPage() {
 				</Animated.View>
 			</View>
 
-			<ScrollView className="flex-1" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 20 }}>
-
-
+			<ScrollView
+				className="flex-1"
+				showsVerticalScrollIndicator={false}
+				contentContainerStyle={{ paddingBottom: 20 }}
+			>
 				{/* botones */}
 				<View className="bg-card mb-6 rounded-full p-1 flex flex-row gap-2 mx-auto justify-center border border-border">
 					{/* flip */}
 					<TouchableOpacity
 						className="boton bg-trans"
-
 						onPress={handleFlip}
 					>
 						<Refresh color="white" size={20} />
@@ -225,7 +248,11 @@ export default function TarjetPage() {
 					{isEditing && (
 						<TouchableOpacity
 							className="boton bg-trans"
-							onPress={() => setColorIndex((prev) => (prev + 1) % availableColors.length)}
+							onPress={() =>
+								setColorIndex(
+									prev => (prev + 1) % availableColors.length
+								)
+							}
 						>
 							<ColorSwatch color="white" size={20} />
 						</TouchableOpacity>
@@ -234,7 +261,6 @@ export default function TarjetPage() {
 					{/* favorito */}
 					<TouchableOpacity
 						className={`boton ${isFavorite ? 'bg-color' : 'bg-trans'}`}
-
 						onPress={handleFavorite}
 					>
 						<Star1 color={'white'} size={20} />
@@ -245,7 +271,9 @@ export default function TarjetPage() {
 				<FadeSlideView>
 					<View className="flex mx-screen gap-6">
 						<TouchableOpacity
-							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
+							onPress={() =>
+								isEditing && setIsCatOpen(!isCatOpen)
+							}
 							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
 						>
 							<Texto className="mx-2 flex-1 text-primario text-h3">
@@ -261,18 +289,22 @@ export default function TarjetPage() {
 						{isCatOpen && (
 							<FadeSlideView>
 								<View className=" rounded-rounded2 bg-card border border-border overflow-hidden">
-									{['Visa', 'Mastercard'].map((item, index) => (
-										<TouchableOpacity
-											key={index}
-											onPress={() => {
-												setBanco(item);
-												setIsCatOpen(false);
-											}}
-											className=" p-8"
-										>
-											<Texto className="text-primario text-h3">{item}</Texto>
-										</TouchableOpacity>
-									))}
+									{['Visa', 'Mastercard'].map(
+										(item, index) => (
+											<TouchableOpacity
+												key={index}
+												onPress={() => {
+													setBanco(item);
+													setIsCatOpen(false);
+												}}
+												className=" p-8"
+											>
+												<Texto className="text-primario text-h3">
+													{item}
+												</Texto>
+											</TouchableOpacity>
+										)
+									)}
 								</View>
 							</FadeSlideView>
 						)}
@@ -347,7 +379,9 @@ export default function TarjetPage() {
 								<TextInput
 									className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 									value={cvv}
-									onChangeText={(text) => setCvv(text.replace(/[^0-9]/g, ''))}
+									onChangeText={text =>
+										setCvv(text.replace(/[^0-9]/g, ''))
+									}
 									editable={isEditing}
 									keyboardType="number-pad"
 									maxLength={3}
@@ -370,7 +404,9 @@ export default function TarjetPage() {
 								className="bg-red-500/10 border border-red-500/20 h-[5.5rem] rounded-rounded2 flex-row items-center justify-center gap-3"
 							>
 								<Trash color="#ef4444" size={20} />
-								<Texto className="text-red-500 text-h3">Mantén para eliminar</Texto>
+								<Texto className="text-red-500 text-h3">
+									Mantén para eliminar
+								</Texto>
 							</LongPressButton>
 						)}
 					</View>

@@ -1,7 +1,13 @@
 import { useState, useEffect } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { View, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
-import Texto from '../../components/Texto';
+import {
+	View,
+	TouchableOpacity,
+	Image,
+	TextInput,
+	ScrollView,
+} from 'react-native';
+import Texto from '../../template/Texto';
 import {
 	TickCircle,
 	Edit,
@@ -9,9 +15,9 @@ import {
 	Copy,
 	Trash,
 } from 'iconsax-react-nativejs';
-import { FadeSlideView } from '../../components/AnimatedElements';
+import { FadeSlideView } from '../../template/AnimatedElements';
 import { contras } from '../../lib/data';
-import HeroBar from '../../components/HeroBar';
+import HeroBar from '../../template/HeroBar';
 import * as Clipboard from 'expo-clipboard';
 import LongPressButton from '../../components/LongPressButton';
 
@@ -56,10 +62,9 @@ export default function ContraPage() {
 	const [email, setEmail] = useState(contra?.email || '');
 	const [password, setPassword] = useState(contra?.password || '');
 	const [selectedItem, setSelectedItem] = useState({
-		icon: contra?.Icon || require("../../assets/icons/default.png"),
-		color: contra?.color || "#5865F2"
+		icon: contra?.Icon || require('../../assets/icons/default.png'),
+		color: contra?.color || '#5865F2',
 	});
-
 
 	// menu desplegable de icon
 	const [isIconOpen, setIsIconOpen] = useState(false);
@@ -107,8 +112,6 @@ export default function ContraPage() {
 
 	if (!contra) return null;
 
-
-
 	return (
 		<View className="flex-1 bg-fondo">
 			{/* Hero Section */}
@@ -127,12 +130,12 @@ export default function ContraPage() {
 			<ScrollView
 				showsVerticalScrollIndicator={false}
 				contentContainerStyle={{ paddingBottom: 20 }}
-				className="flex-1">
+				className="flex-1"
+			>
 				{/* icon */}
 				<View className="flex h-60 justify-center items-center">
 					<TouchableOpacity
 						onPress={() => isEditing && setIsIconOpen(!isIconOpen)}
-
 						style={{
 							backgroundColor: `${selectedItem.color}30`,
 							shadowColor: selectedItem.color,
@@ -164,23 +167,26 @@ export default function ContraPage() {
 									}}
 									className="h-[5.4rem] w-[5.4rem] rounded-rounded2 bg-trans border border-trans items-center justify-center"
 								>
-									<Image source={item.icon} style={{ width: 28, height: 28 }} resizeMode="contain" />
+									<Image
+										source={item.icon}
+										style={{ width: 28, height: 28 }}
+										resizeMode="contain"
+									/>
 								</TouchableOpacity>
 							))}
 						</View>
 					</FadeSlideView>
-
 				)}
 
 				{/* Formulario */}
 				<FadeSlideView>
 					<View className="flex mx-screen mt-16 gap-6">
-
 						{/* Categoria */}
 
 						<TouchableOpacity
-							onPress={() => isEditing && setIsCatOpen(!isCatOpen)}
-
+							onPress={() =>
+								isEditing && setIsCatOpen(!isCatOpen)
+							}
 							className="bg-card rounded-rounded2 h-[5.5rem] px-5 border border-border flex-row items-center justify-between"
 						>
 							<Texto className="mx-2 flex-1 text-primario text-h3">
@@ -206,12 +212,13 @@ export default function ContraPage() {
 											}}
 											className=" p-8"
 										>
-											<Texto className="text-primario text-h3">{item}</Texto>
+											<Texto className="text-primario text-h3">
+												{item}
+											</Texto>
 										</TouchableOpacity>
 									))}
 								</View>
 							</FadeSlideView>
-
 						)}
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
@@ -267,10 +274,11 @@ export default function ContraPage() {
 								className="bg-red-500/10 border border-red-500/20 h-[5.5rem] rounded-rounded2 flex-row items-center justify-center gap-3"
 							>
 								<Trash color="#ef4444" size={20} />
-								<Texto className="text-red-500 text-h3">Mantén para eliminar</Texto>
+								<Texto className="text-red-500 text-h3">
+									Mantén para eliminar
+								</Texto>
 							</LongPressButton>
 						)}
-
 					</View>
 				</FadeSlideView>
 			</ScrollView>

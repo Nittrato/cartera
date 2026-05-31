@@ -1,10 +1,10 @@
 import { Tabs } from 'expo-router';
-import NavBar from '../../components/NavBar';
+import NavBar from '../../template/NavBar';
 
 export default function TabsLayout() {
 	return (
 		<Tabs
-			tabBar={(props) => <NavBar {...props} />}
+			tabBar={props => <NavBar {...props} />}
 			screenOptions={{
 				headerShown: false,
 				animation: 'shift',
@@ -15,7 +15,6 @@ export default function TabsLayout() {
 				name="home"
 				options={{
 					title: 'Home',
-
 				}}
 			/>
 			<Tabs.Screen
