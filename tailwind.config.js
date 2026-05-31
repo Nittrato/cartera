@@ -4,7 +4,7 @@ module.exports = {
 		'./App.{js,jsx,ts,tsx}',
 		'./components/**/*.{js,jsx,ts,tsx}',
 		'./app/**/*.{js,jsx,ts,tsx}',
-		'./screens/**/*.{js,jsx,ts,tsx}',
+		'./template/**/*.{js,jsx,ts,tsx}',
 	],
 	presets: [require('nativewind/preset')],
 	theme: {
@@ -26,24 +26,26 @@ module.exports = {
 				rounded: '2rem',
 				rounded2: '2.2rem',
 			},
-			height: { // Actualizado a 'alto' y 'alto2'
+			height: {
+				// Actualizado a 'alto' y 'alto2'
 				alto: '4rem',
 				alto2: '5rem',
 			},
-			width: { // Actualizado a 'alto' y 'alto2'
+			width: {
+				// Actualizado a 'alto' y 'alto2'
 				ancho: '4rem',
 				ancho2: '5rem',
 			},
 			// espacios de pantalla
 			margin: {
-				screen: "1.25rem"
+				screen: '1.25rem',
 			},
 			padding: {
-				screen: "1.25rem"
+				screen: '1.25rem',
 			},
 			fontFamily: {
-				sans: ["Ios"],
-				pixel: ['Bus']
+				sans: ['Ios'],
+				pixel: ['Bus'],
 			},
 			fontSize: {
 				// es un titulo grande
@@ -56,7 +58,6 @@ module.exports = {
 				h4: '1rem',
 				// es un texto pequeño
 				base: '0.8rem',
-
 			},
 		},
 	},
