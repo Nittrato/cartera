@@ -41,7 +41,7 @@ export default function Login() {
             <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-8 gap-2 flex-row items-center justify-between">
                 <User color='white' size={20} variant='Bold' />
                 <TextInput
-                    className="text-primario text-h3 mx-2 flex-1 h-full"
+                    className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                     placeholder="Nombre"
                     placeholderTextColor="#696873"
                     value={nombre}
@@ -51,7 +51,7 @@ export default function Login() {
             <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-8 gap-2 flex-row items-center justify-between">
                 <Personalcard color='white' size={20} variant='Bold' />
                 <TextInput
-                    className="text-primario text-h3 mx-2 flex-1 h-full"
+                    className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                     placeholder="Numero de DNI"
                     placeholderTextColor="#696873"
                     value={dni}

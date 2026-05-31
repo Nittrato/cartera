@@ -35,15 +35,15 @@ module.exports = {
 				ancho2: '5rem',
 			},
 			// espacios de pantalla
-			margin:{
-				screen:"1.25rem"
+			margin: {
+				screen: "1.25rem"
 			},
-			padding:{
-				screen:"1.25rem"
+			padding: {
+				screen: "1.25rem"
 			},
-			fontFamily: { // Establecemos GoogleSans como la fuente 'sans' por defecto
-				sans: ['GoogleSans'],
-				pixel:['Bus']
+			fontFamily: {
+				sans: ["Ios"],
+				pixel: ['Bus']
 			},
 			fontSize: {
 				// es un titulo grande
@@ -56,7 +56,7 @@ module.exports = {
 				h4: '1rem',
 				// es un texto pequeño
 				base: '0.8rem',
-				
+
 			},
 		},
 	},

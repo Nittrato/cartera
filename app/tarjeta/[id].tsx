@@ -279,7 +279,7 @@ export default function TarjetPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={nombre}
 								onChangeText={setNombre}
 								editable={isEditing}
@@ -295,7 +295,7 @@ export default function TarjetPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={titular}
 								onChangeText={setTitular}
 								editable={isEditing}
@@ -311,7 +311,7 @@ export default function TarjetPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={numero}
 								onChangeText={handleNumeroChange}
 								editable={isEditing}
@@ -329,7 +329,7 @@ export default function TarjetPage() {
 						<View className="flex-row gap-6">
 							<View className="flex-1 bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 								<TextInput
-									className="text-primario text-h3 mx-2 flex-1 h-full"
+									className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 									value={fecha}
 									onChangeText={handleFechaChange}
 									editable={isEditing}
@@ -345,7 +345,7 @@ export default function TarjetPage() {
 							</View>
 							<View className="flex-1 bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 								<TextInput
-									className="text-primario text-h3 mx-2 flex-1 h-full"
+									className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 									value={cvv}
 									onChangeText={(text) => setCvv(text.replace(/[^0-9]/g, ''))}
 									editable={isEditing}

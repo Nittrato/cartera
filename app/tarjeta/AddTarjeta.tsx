@@ -269,7 +269,7 @@ export default function AddTarjeta() {
 
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Nombre de Tarjeta"
                                 value={nombre}
                                 onChangeText={setNombre}
@@ -279,7 +279,7 @@ export default function AddTarjeta() {
                         </View>
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Titular"
                                 value={titular}
                                 onChangeText={setTitular}
@@ -290,7 +290,7 @@ export default function AddTarjeta() {
 
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Numero de Tarjeta"
                                 value={numero}
                                 onChangeText={handleNumeroChange}
@@ -303,7 +303,7 @@ export default function AddTarjeta() {
                         <View className="flex-row gap-6">
                             <View className="flex-1 bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                                 <TextInput
-                                    className="text-primario text-h3 mx-2 flex-1 h-full"
+                                    className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                     placeholder="Fecha"
                                     value={fecha}
                                     onChangeText={handleFechaChange}
@@ -315,7 +315,7 @@ export default function AddTarjeta() {
                             </View>
                             <View className="flex-1 bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                                 <TextInput
-                                    className="text-primario text-h3 mx-2 flex-1 h-full"
+                                    className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                     placeholder="Cvv"
                                     value={cvv}
                                     onChangeText={(text) => setCvv(text.replace(/[^0-9]/g, ''))}

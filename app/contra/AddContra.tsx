@@ -188,7 +188,7 @@ export default function AddContra() {
 
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Nombre"
                                 placeholderTextColor="#696873"
                                 value={nombre}
@@ -198,7 +198,7 @@ export default function AddContra() {
 
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Email / Usuario"
                                 placeholderTextColor="#696873"
                                 value={email}
@@ -208,7 +208,7 @@ export default function AddContra() {
 
                         <View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
                             <TextInput
-                                className="text-primario text-h3 mx-2 flex-1 h-full"
+                                className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
                                 placeholder="Contraseña"
                                 placeholderTextColor="#696873"
                                 value={password}

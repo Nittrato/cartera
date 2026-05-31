@@ -11,8 +11,8 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
 	const [loaded, error] = useFonts({
-		GoogleSans: require('../assets/fonts/GoogleSansFlex.ttf'),
-		Bus: require('../assets/fonts/Bus700.ttf')
+		Bus: require('../assets/fonts/Bus700.ttf'),
+		Ios: require("../assets/fonts/SF-Pro.ttf")
 	});
 
 	useEffect(() => {

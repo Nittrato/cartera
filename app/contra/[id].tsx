@@ -216,7 +216,7 @@ export default function ContraPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={nombre}
 								onChangeText={setNombre}
 								editable={isEditing}
@@ -231,7 +231,7 @@ export default function ContraPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={email}
 								onChangeText={setEmail}
 								editable={isEditing}
@@ -246,7 +246,7 @@ export default function ContraPage() {
 
 						<View className="bg-card rounded-rounded2 border border-border h-[5.5rem] px-5 flex-row items-center justify-between">
 							<TextInput
-								className="text-primario text-h3 mx-2 flex-1 h-full"
+								className="font-sans text-primario text-h3 mx-2 flex-1 h-full"
 								value={password}
 								onChangeText={setPassword}
 								editable={isEditing}

@@ -42,7 +42,7 @@ export default function ContrasList({ filteredContras }: ContrasListProps) {
 								resizeMode="contain"
 							/>
 						</View>
-						<View className="flex flex-col gap-1">
+						<View className="flex flex-col">
 							<Texto className="text-primario text-h3">
 								{contra.name}
 							</Texto>

@@ -32,13 +32,14 @@ export default function Home() {
             showsVerticalScrollIndicator={false}
         >
             <View className="flex flex-col mx-screen mt-12">
-                <Texto className="text-segundario text-h3 ">
+                <Texto className="text-segundario text-h3">
                     Bienvenido de nuevo👏
                 </Texto>
-                <Texto className="text-primario text-h2">
+                <Texto className="text-primario text-[2rem]">
                     Bienvenido {nombre}
                 </Texto>
             </View>
+
 
             <View className='flex mx-screen my-10 flex-row justify-between'>
                 <View className='flex flex-col justify-between bg-card p-5 w-[14.5rem] h-40 border border-border rounded-rounded2 z-50'>
