@@ -7,7 +7,7 @@ import { router } from 'expo-router';
 import { ScaleButton, FadeSlideView } from '../../template/AnimatedElements';
 import { UserOctagon, Note1 } from 'iconsax-react-nativejs';
 import { useState, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect } from 'expo-router';
 
 export default function Home() {
 	const nombre = perfil.nombre;

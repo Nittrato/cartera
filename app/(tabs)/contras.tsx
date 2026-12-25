@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import CategoryFilter from '../../components/CategoryFilter';
 import ContrasList from '../../components/ContrasList';
 import { contras } from '../../lib/data';
-import { useFocusEffect } from '@react-navigation/native'; // Importar useFocusEffect
+import { useFocusEffect } from 'expo-router'; // Importar useFocusEffect
 
 export default function Contras() {
 	const [selectedCategory, setSelectedCategory] = useState('Todos');

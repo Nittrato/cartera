@@ -27,27 +27,28 @@ export default function ContrasList({ filteredContras }: ContrasListProps) {
 					<ScaleButton
 						key={contra.id}
 						onPress={() => router.push(`/contra/${contra.id}`)}
-						className="flex flex-row items-center gap-4 bg-card border border-border rounded-rounded2 p-4"
 					>
-						<View
-							style={{
-								backgroundColor: `${contra.color}30`,
-							}}
-							className="flex h-alto w-ancho rounded-[1.8rem]  items-center justify-center"
-						>
-							<Image
-								source={contra.Icon}
-								style={{ width: 28, height: 28 }}
-								resizeMode="contain"
-							/>
-						</View>
-						<View className="flex flex-col">
-							<Texto className="text-primario text-h3">
-								{contra.name}
-							</Texto>
-							<Texto className="text-segundario text-h4">
-								{contra.email}
-							</Texto>
+						<View className="flex-row items-center gap-4 bg-card border border-border rounded-rounded2 p-4">
+							<View
+								style={{
+									backgroundColor: `${contra.color}30`,
+								}}
+								className="flex h-alto w-ancho rounded-[1.8rem] items-center justify-center"
+							>
+								<Image
+									source={contra.Icon}
+									style={{ width: 28, height: 28 }}
+									resizeMode="contain"
+								/>
+							</View>
+							<View className="flex flex-col flex-1">
+								<Texto className="text-primario text-h3">
+									{contra.name}
+								</Texto>
+								<Texto className="text-segundario text-h4">
+									{contra.email}
+								</Texto>
+							</View>
 						</View>
 					</ScaleButton>
 				))}

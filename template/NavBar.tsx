@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, TouchableOpacity, LayoutChangeEvent, Animated, Platform, StyleSheet } from 'react-native';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { router } from 'expo-router';
 import {
     Home,
     Key,
@@ -60,14 +61,18 @@ const NavBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
                     const isFocused = state.index === index;
 
                     const onPress = () => {
-                        const event = navigation.emit({
+                        const event = navigation?.emit({
                             type: 'tabPress',
                             target: route.key,
                             canPreventDefault: true,
                         });
 
-                        if (!isFocused && !event.defaultPrevented) {
-                            navigation.navigate(route.name);
+                        if (!isFocused && !event?.defaultPrevented) {
+                            if (navigation?.navigate) {
+                                navigation.navigate(route.name);
+                            } else {
+                                router.navigate(route.name as any);
+                            }
                         }
                     };
 

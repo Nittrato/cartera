@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import HeroBar from '../../template/HeroBar';
 import { FadeSlideView, ScaleButton } from '../../template/AnimatedElements';
 import TarjetaCard from '../../components/TarjetaCard';
-import { useFocusEffect } from '@react-navigation/native'; // Importar useFocusEffect
+import { useFocusEffect } from 'expo-router'; // Importar useFocusEffect
 
 export default function Tarjetas() {
 	// Estado para la lista completa de tarjetas, se actualizará al enfocar la pantalla

@@ -37,20 +37,40 @@ export default function TarjetaCard({
 			start={{ x: 0, y: 0 }}
 			end={{ x: 1, y: 1 }}
 			className="rounded-[2.5rem] h-64 p-4 flex flex-col justify-between overflow-hidden"
-			style={style}
+			style={[
+				{
+					borderRadius: 40,
+					height: 230,
+					padding: 16,
+					justifyContent: 'space-between',
+					overflow: 'hidden',
+				},
+				style,
+			]}
 		>
 			{/* Fondo con patrón del número de la tarjeta */}
-			<View className="absolute inset-0 z-0 pointer-events-none">
-				<Texto className="absolute -left-10 bottom-12 text-[5rem] font-pixel text-white opacity-15 line-clamp-1">
+			<View
+				className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+				style={{ overflow: 'hidden' }}
+			>
+				<Texto
+					numberOfLines={1}
+					style={{ width: 800 }}
+					className="absolute -left-10 bottom-12 text-[5rem] font-pixel text-white opacity-15"
+				>
 					{patternText}
 				</Texto>
-				<Texto className="absolute -right-20 top-0 text-[7rem] font-pixel text-white opacity-15 line-clamp-1">
+				<Texto
+					numberOfLines={1}
+					style={{ width: 800 }}
+					className="absolute -right-20 top-0 text-[7rem] font-pixel text-white opacity-15"
+				>
 					{patternText}
 				</Texto>
 			</View>
 
 			{/* contenido */}
-			<View className="flex flex-row items-center justify-between">
+			<View className="flex  flex-row items-center justify-between">
 				<Image
 					source={Icon}
 					resizeMode="contain"

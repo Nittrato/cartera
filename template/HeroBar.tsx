@@ -26,7 +26,7 @@ export default function HeroBar({
 		<View className={containerClassName}>
 			<TouchableOpacity
 				className="bg-card boton z-10"
-				onPress={onLeftPress ? onLeftPress : () => router.back()}
+				onPress={onLeftPress ? onLeftPress : () => (router.canGoBack() ? router.back() : router.replace('/(tabs)/home'))}
 			>
 				{leftIcon ? leftIcon : <ArrowLeft2 color="white" size={20} />}
 			</TouchableOpacity>
